@@ -144,3 +144,16 @@ Prompt «Produkt-Schwenk»:
 **Nicht für Ads** (Plüschtier, Nuggi oder Decke am Gesicht, kommt schon vom Ausgangsfoto): `gaensebluemchen-beautiful_baby`, `little-bear-rosa_baby`, `set_hase_rosa_baby_strampler`, `set_hello_schmetterling_baby_strampler`, `set_little_and_loved_gans_rosa_baby_strampler`, `set_prinzessin_krone_baby_strampler`, `set_rosa_baby_strampler`, `set_waldbaer_creme_baby_strampler`.
 
 Ohne diese Probleme: alle `*_ads_schwenk.mp4` sowie `blumen-musselin_baby`, `born-in-2027-rosa_baby_strampler`, `eisbaer-taupe_baby`, `set_bauernhof_baby_strampler`, `set_gaensebluemchen_baby_strampler`, `set_lila_hase_baby_strampler`, `set_little_bear_baby_strampler`, `set_smile_gruen_baby_strampler`, `set_teddy_creme_baby_strampler`, `set_weltall_hellblau_baby_strampler`. Prints trotzdem mit dem echten Set vergleichen. Beim Posten «Mit KI erstellt» einschalten.
+
+## Woche 47 «Strecken» (29.11.2026)
+
+`w47_<foto>.mp4`: 74 Videos aus `baby-photos/referenzen_woche47/` (Runde 3 `*_edit_rNN`, Runde 1 `set_*`, Runde 2 Produkte `_baby_1/_2`). Grok Imagine, Video-Modus, 720p, 10 s, Foto als erstes Bild. Prompt «Strecken» nach dem viralen Reel von zayac_mehovoi: Handy fast still, das Neugeborene streckt sich schläfrig, Arme gehen langsam über den Kopf, danach ruhig.
+
+> Vertical handheld smartphone video filmed by a mum standing next to the bed, the photo is the first frame. Real, unedited phone footage: the camera keeps the angle of the photo and stays almost still, only a soft natural hand sway and slow tiny reframing like a human holding a phone. No zoom, no cinematic camera moves, no gimbal. Soft daylight, bright airy colours, slight phone camera noise. The newborn is sleepy and drowsy, eyes closed or only half open, and does a slow, soft newborn stretch like real newborns do: one arm slowly rises up next to the head with a little fist, then the other arm stretches out to the side, and both arms end up above the head in a relaxed hands-up pose. Small, slightly jerky newborn movements, a little sleepy smile and tiny mouth movements, the legs bend and stretch slowly once, the head turns only a little. Then the baby settles and stays sleepy. Calm, soft breathing, barely visible, no heavy breathing. No crying, no fully waking up, no fast movements, no rolling over. Keep the same baby, face, clothing, prints, colours, bedding and room exactly as in the photo. No new objects, no text, no slow motion, no filters. Sound: quiet room ambience, no music.
+
+Noch offen (Grok-Nutzungslimit am 30.11. um 00:05): `little-bear-rosa_baby_1`, `_2`, `weltall-hellblau_baby_1`, `_2` und die 7 `set_*_baby_extra`.
+
+Vor dem Posten prüfen:
+- Das Baby wirkt schläfrig. Nicht mit Schlaf-Text oder Schlafkontext posten, wenn im Bild Kissen, Decke oder Tannzapfen liegen (siehe Hinweise in `referenzen_woche47/README.md`).
+- Bei einigen Fotos hält ein Elternteil das Baby oder es liegt im Kinderwagen/Korb: dort passt die Streck-Bewegung weniger, einzeln anschauen.
+- Prints mit dem echten Set vergleichen. Beim Posten «Mit KI erstellt» einschalten.
