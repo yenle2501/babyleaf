@@ -1,6 +1,6 @@
 # Babyfotos Woche 49 – Gemini, ohne Referenzfotos
 
-31 Lifestyle-Fotos, eins pro Produkt aus `org Fotos`. Gemini hat nur das Produktfoto bekommen, keine Referenzfotos.
+61 Lifestyle-Fotos, zwei pro Produkt (`baby_<name>` und `baby_<name>_2`, andere Szene). Basis: Produktfotos aus `org Fotos`. Gemini hat nur das Produktfoto bekommen, keine Referenzfotos.
 Der Prompt wechselt zwischen 6 Szenen:
 1. Leinenbett von oben
 2. Rattan-Stubenwagen
@@ -16,6 +16,7 @@ Konten: Gemini Yen Le, Sunnozy und Miau. Beim Posten «Mit KI erstellt» einscha
 
 ## Hinweise
 - `baby_weltall_blau`: Body mit langen statt kurzen Ärmeln.
-- `baby_teddy_rosa_karo`: zusätzlicher Teddy-Aufnäher am Bein.
+- `baby_teddy_rosa_karo`: erste Version gelöscht (Teddy statt Herz), nur `_2` ist korrekt.
+- Runde 2 korrigiert: `weltall_blau_2` mit kurzen Ärmeln, `dino_beige_2` mit Dino-Zacken.
 - `baby_dino_beige`: Kinn der erwachsenen Person am Bildrand sichtbar.
 - `baby_knotenmuetzen` und `baby_baerenhosen`: Body bzw. Outfit neutral ergänzt (Produkt ist nur Mütze bzw. Hose).
