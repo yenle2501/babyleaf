@@ -7,6 +7,7 @@ Clips: posts/videos-produkt/halstuecher_*_bearbeitet.mp4 (iPhone-Videos hochkant
 Alle drei Sets sind im Shop (CHF 7.99, je 3 Halstücher, 100 % Baumwolle laut Produkttitel, Stand 31.10.2026).
 Ausgabe: posts/reels/im-shop/reel_halstuecher_3er_sets_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 import make_coming_soon_reels as m
 import make_reels_videos_baby as rv

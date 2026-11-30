@@ -2,6 +2,7 @@
 
 Aufruf: python3 make_paket3.py <ki-foto-ordner> <ausgabeordner>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os, subprocess
 import instagram_schrift  # noqa: F401  Hausschrift Sacramento fuer alle Instagram-Posts (nicht Anzeigen)
 here = os.path.dirname(os.path.abspath(__file__))

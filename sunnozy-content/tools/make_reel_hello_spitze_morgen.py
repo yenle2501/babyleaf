@@ -10,6 +10,7 @@ Zwei Varianten zum Testen (Texte in VARIANTEN).
     python3 tools/make_reel_hello_spitze_morgen.py [morgen|grosi]
 Ausgabe: posts/coming-soon/reels/hello-spitze/reel_hello_spitze_<variante>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageFilter
 import make_coming_soon_reels as m

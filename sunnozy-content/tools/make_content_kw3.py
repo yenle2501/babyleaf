@@ -7,6 +7,7 @@ Preise aus Shopify (17.11.2026), vor dem Posten prüfen.
     python3 tools/make_content_kw3.py [reels|karussell|stories|<reel-name>]
 Ausgabe: posts/content-kw3/ (Plan und Captions: README.md dort)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 from PIL import Image, ImageDraw
 import make_coming_soon_reels as m

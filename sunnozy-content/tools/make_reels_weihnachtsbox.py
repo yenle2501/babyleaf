@@ -7,6 +7,7 @@ Hook ab Sekunde 0, Musik und Schlusskarte. Schrift und Text-Stil wie die Baby-Re
 Ausgabe: posts/kampagne-weihnachtsbox/reels/reel_<name>_9x16.mp4 + _titelbild.jpg
 Szene: (bild, dauer_s, zoom0, zoom1, (fx0, fy0), (fx1, fy1), text)   text: Zeilen, None = vorheriger bleibt, {'zahl','name'}
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image
 import make_coming_soon_reels as m

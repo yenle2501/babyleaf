@@ -11,6 +11,7 @@ Switzerland»; keine Bewertungen; keine schlafenden Babys (Reel 23 ohne «Baby s
     python3 tools/make_contentgpt.py reel01 reel05    # einzelne Reels
 Ausgabe: posts/contentgpt/reels/, posts/contentgpt/posts/, posts/contentgpt/storys/ (Plan + Captions: README.md)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 import make_coming_soon_reels as m

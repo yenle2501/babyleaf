@@ -10,6 +10,7 @@ löst auf, dann Produktkarte, Schlusskarte, Loop ins erste Bild, ruhige Musik.
 Nicht verwendet (Safe Sleep): 02, 03, 09, 10 (Haarband/Decke beim schlafenden Baby), 05, 12, 13, 15, 31 (Plüschtier daneben).
 Ausgabe: posts/reels/runde5/reel_<key>_9x16.mp4 + _titelbild.jpg; bearbeitete Clips: runde5/bearbeitet/<clip>.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw
 import make_coming_soon_reels as m

@@ -8,6 +8,7 @@ Schrift Courier Prime (Schreibmaschine) wie die bisherigen POV-Reels. Musik lize
     python3 tools/make_reel_viral_hlb.py [babyfieber|was-ist-drin]
 Ausgabe: posts/coming-soon/reels/hello-little-bear/reel_hello_little_bear_<name>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

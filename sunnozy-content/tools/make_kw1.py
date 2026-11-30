@@ -6,6 +6,7 @@
 Quellen liegen in posts/instagram/kw1/quellen/ (Shop-Bilder von sunnozy.ch, KI-Szenen aus Canva in quellen/ki/).
 Formate: Feed 1080x1350, Reels und Stories 1080x1920 (oben 250 px, unten 400 px frei fuer die Instagram-Bedienung).
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

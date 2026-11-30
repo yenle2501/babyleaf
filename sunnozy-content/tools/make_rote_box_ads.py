@@ -7,6 +7,7 @@ Schrift Fraunces + Nunito Sans (keine Schreibschrift). Preise wie im Shop (BOXEN
 Ausgabe in `rote-box/ads/`: feed_<box>_4x5.jpg (1080 × 1350), quadrat_<box>_1x1.jpg (1080 × 1080),
 story_<box>_9x16.jpg (1080 × 1920, oben und unten frei für die Instagram-Bedienelemente) und uebersicht_4x5.jpg.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

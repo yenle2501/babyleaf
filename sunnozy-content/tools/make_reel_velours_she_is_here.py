@@ -9,6 +9,7 @@ Verlängerung. Text: Schreibmaschinenschrift weiss mit Schleier, am Anfang und z
     python3 tools/make_reel_velours_she_is_here.py
 Ausgabe: posts/coming-soon/reels/velours/reel_velours_she_is_here_9x16.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

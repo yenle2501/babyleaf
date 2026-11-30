@@ -11,6 +11,7 @@ Segment: (clip, von, bis, tempo, (zoom0, zoom1), (fx0, fy0), (fx1, fy1))
   ('set', set) = Set-Karte, ('ende', set) = Schlusskarte, je mit Dauer als drittem Wert
 Texte: (von_s, bis_s, zeilen) auf der Gesamtzeit; ('zahl', von, bis, '1', 'Name') für den Vergleich
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

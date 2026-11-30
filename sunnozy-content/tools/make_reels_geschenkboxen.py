@@ -11,6 +11,7 @@ Text liegt im sicheren Bereich für TikTok und Reels: oben ab 250 px, nicht im u
 Schrift Fraunces + Nunito Sans (keine Schreibschrift). Musik: Alex Morgan (Pixabay), Lautheit normalisiert.
 Ausgabe: posts/kampagne-weihnachtsbox/rote-box/reels/ und rote-box/fotos-posts/
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

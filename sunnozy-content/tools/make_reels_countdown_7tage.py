@@ -9,6 +9,7 @@ Coming-soon-Sets aus posts/baby-videos, stark weichgezeichnet (nur Farben und Be
 Kein Preis, keine Schreibschrift (Nunito Sans), Musik Alex Morgan (Pixabay).
 Ausgabe: posts/reels/coming-soon/countdown/reel_countdown_noch_<n>_tage_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

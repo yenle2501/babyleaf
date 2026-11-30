@@ -8,6 +8,7 @@ Oben stehen fremde Marken (Pflegeprodukte, Windeln): die bleiben immer ausserhal
 Preise laut Shop (31.10.2026): Body-Set CHF 16.70 (alle Grössen 0–9 Monate), Halstücher CHF 7.99.
 Ausgabe: posts/reels/im-shop/reel_body_mummy_kurzarm_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 import make_coming_soon_reels as m
 import make_reels_videos_baby as rv

@@ -11,6 +11,7 @@ Kein Preis. Musik «Holiday 01» (Mixkit, lizenzfrei).
     python3 tools/make_reel_velours_marke.py
 Ausgabe: posts/coming-soon/reels/velours/reel_velours_sunnozy_coming_soon_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageFilter

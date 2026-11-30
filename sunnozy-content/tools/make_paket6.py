@@ -8,6 +8,7 @@ Der Ton fehlt absichtlich: In Instagram einen ruhigen Trend-Sound waehlen.
 
 Aufruf: python3 make_paket6.py <feed-fotos 4:5> <fotos 9:16> <ausgabe>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance

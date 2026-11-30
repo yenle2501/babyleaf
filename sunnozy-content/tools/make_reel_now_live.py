@@ -7,6 +7,7 @@ ausverkauft; Little Princess Krone, Hase Rosa, I love Dogs noch Entwurf).
     python3 tools/make_reel_now_live.py
 Ausgabe: posts/coming-soon/reels/now-live/reel_now_live_en_9x16.mp4 (+ _titelbild.jpg), Captions im README dort.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

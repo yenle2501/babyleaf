@@ -9,6 +9,7 @@ so bleibt die Bandschrift sauber. Nur der Inhalt im Karton wird ersetzt: `rote-b
 (KI-Bild, Canva, Kleider von oben, randvoll, 4:3). Die Karte ist die echte Druckvorlage (karte/karte_vorne_freigestellt.png).
 Ausgabe: `rote-box/shopify/geschenkbox-<box>.jpg` (quadratisch, 2048 px) und `rote-box/4x5/<box>.jpg` (1080 × 1350).
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, glob
 import numpy as np
 from PIL import Image, ImageFilter

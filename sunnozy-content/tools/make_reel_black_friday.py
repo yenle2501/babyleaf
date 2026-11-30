@@ -10,6 +10,7 @@ Kein Rabattcode im Video, weil in Shopify noch kein Black-Friday-Rabatt angelegt
     python3 tools/make_reel_black_friday.py
 Ausgabe: posts/baby-reels/black-friday/reel_black_friday_10_prozent_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, glob, subprocess
 from PIL import Image, ImageDraw, ImageFont
 import make_coming_soon_reels as m

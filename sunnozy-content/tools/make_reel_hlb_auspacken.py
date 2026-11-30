@@ -9,6 +9,7 @@ dazwischen das echte Auspack-Video → alle Teile zusammen → Baby (wach) im Se
     python3 tools/make_reel_hlb_auspacken.py
 Ausgabe: posts/coming-soon/reels/hello-little-bear/reel_hello_little_bear_auspacken_60s_9x16.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 from PIL import Image, ImageDraw
 import make_coming_soon_reels as m

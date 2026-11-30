@@ -9,6 +9,7 @@ Endfolie: Collage der gezeigten Sets (2×2) oder Set-Bild. Musik: Alex Morgan. K
     python3 tools/make_baby_reels_mix.py [name ...]
 Ausgabe: posts/baby-reels/mix/reel_mix_<name>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont
 import make_coming_soon_reels as m

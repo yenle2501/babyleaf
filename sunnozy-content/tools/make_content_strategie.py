@@ -8,6 +8,7 @@ der Nutzerin, nur Produkte, die in Shopify aktiv sind, Babys wach.
     python3 tools/make_content_strategie.py [video1_emotional|video2_gift|video3_comments]
 Ausgabe: posts/content-strategie/ (Strategie, Hooks, Captions: README.md dort)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 import make_coming_soon_reels as m
 import make_marketing4weeks as mw

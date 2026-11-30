@@ -7,6 +7,7 @@ hello_world_creme Body). Die Grok-Videos «Strecken» zeigen verschlafene Babys 
     python3 tools/make_content_kw2.py [reels|karussell|stories|<reel-name>]
 Ausgabe: posts/content-kw2/ (Plan und Captions: posts/content-kw2/README.md)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 from PIL import Image, ImageDraw
 import make_coming_soon_reels as m

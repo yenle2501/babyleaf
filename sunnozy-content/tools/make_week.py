@@ -2,6 +2,7 @@
 
 Aufruf: python3 make_week.py <logo.webp> <ordner mit baby-fotos> <ordner mit packshots> <ausgabeordner>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import instagram_schrift  # noqa: F401  Hausschrift Sacramento fuer alle Instagram-Posts (nicht Anzeigen)

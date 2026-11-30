@@ -5,6 +5,7 @@
 Plan und Captions: posts/content-plan/kw1/README.md. Nur vorhandene Fotos, nichts neu generiert.
 Design wie KW 45 (make_kw1/make_kw2): Titel Fraunces, Text Nunito Sans, Creme-Grund, Infos nur auf der letzten Folie.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, shutil
 from PIL import Image, ImageDraw
 import make_kw1 as k

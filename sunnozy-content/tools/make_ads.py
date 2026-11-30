@@ -5,6 +5,7 @@ Formate: Feed 4:5 (1080x1350), Story/Reel 9:16 (1080x1920).
 
 Aufruf: python3 make_ads.py <ausgabe>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance

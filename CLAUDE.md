@@ -3,10 +3,11 @@
 Inhalte für die Babykleidungs-Marke sunnozy liegen in `sunnozy-content/`.
 - Markenleitfaden: `sunnozy-content/marke.md`
 - Ordnerstruktur der Posts: `sunnozy-content/posts/README.md`
+- **Coming soon nach Produkt (seit 30.11.2026):** `posts/coming-soon/produkte/<produkt>/{fotos,reels,videos}`, alles ohne eindeutiges Produkt in `posts/coming-soon/allgemein/`. Neue Bilder, Reels und Videos immer im Ordner ihres Produkts ablegen. Alte Pfade findet `tools/umzug.py` (in den Skripten mit `import umzug` eingebunden), Zuordnung alt → neu: `posts/coming-soon/umzug_2026-11-30.json`.
 
 ## Reels
 
-- **Musik:** Für alle Reels den Standard-Track `sunnozy-content/posts/coming-soon/reels/musik/alex-morgan_no-copyright-music.mp3` nehmen (Alex Morgan, lizenzfrei). Das wünscht die Nutzerin seit dem 17.11.2026. Einen anderen Track nur nehmen, wenn sie es ausdrücklich verlangt. Details: `musik/README.md`.
+- **Musik:** Für alle Reels den Standard-Track `sunnozy-content/posts/coming-soon/allgemein/musik/alex-morgan_no-copyright-music.mp3` nehmen (Alex Morgan, lizenzfrei). Das wünscht die Nutzerin seit dem 17.11.2026. Einen anderen Track nur nehmen, wenn sie es ausdrücklich verlangt. Details: `musik/README.md`.
 - **Text-Stil, den die Nutzerin mag:**
   - eine kurze POV-Zeile (englisch) in weisser Schreibmaschinenschrift (`fonts/courierprime.ttf`) mit Emoji
   - Video in voller Grösse, Text nur am Anfang und zum Loop am Ende

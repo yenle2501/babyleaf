@@ -10,6 +10,7 @@ schneidet bzw. stanzt danach. Ausserdem ein freigestellter Anhaenger als PNG (fu
 
 Aufruf: python3 make_weihnachtskarte.py <karten-ordner> [Gruss]
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont

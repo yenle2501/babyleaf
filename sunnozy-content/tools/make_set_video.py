@@ -17,6 +17,7 @@ z.B. d.mp4:3:5:mitte:mitte,c.mp4:0.5:5.5:schwenk:oben_rechts
 --preis: Set ist im Shop -> Preis statt «Coming soon»
 Erzeugt <ausgabe>_9x16.mp4, <ausgabe>_4x5.mp4 und je ein _standbild.jpg.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageFilter

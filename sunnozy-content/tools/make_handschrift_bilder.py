@@ -3,6 +3,7 @@
 Textfarbe automatisch: weiss mit Schatten auf dunkleren Bildern, warmes Braun auf sehr hellen Flaechen.
 Aufruf: python3 make_handschrift_bilder.py <bildordner> <ausgabeordner>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os
 import instagram_schrift  # noqa: F401  Hausschrift Sacramento fuer alle Instagram-Posts (nicht Anzeigen)
 import numpy as np

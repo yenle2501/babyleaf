@@ -7,6 +7,7 @@ Schleier, Text am Anfang und zum Loop am Ende, Standardmusik, Endfolie.
     python3 tools/make_reel_princess_gingham.py
 Ausgabe: posts/coming-soon/reels/princess/reel_princess_gingham_9x16.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 import make_coming_soon_reels as m
 import make_marketing4weeks as mw

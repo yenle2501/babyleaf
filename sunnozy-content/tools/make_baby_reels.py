@@ -21,6 +21,7 @@ Runde 1+2 nur Clips ohne Plüschtier, Nuggi und lose Decke (Safe Sleep). Runde 3
     python3 tools/make_baby_reels.py [name ...]
 Ausgabe: posts/baby-reels/reel_<name>_9x16.mp4 + _titelbild.jpg, Captions in posts/baby-reels/README.md
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

@@ -10,6 +10,7 @@ Babys ohne Kuscheltier/Decke/Haarband im Bett), keine erfundenen Bewertungen ode
     python3 tools/make_marketing4weeks.py tag05_reel_sneak_peek   # ein Video
 Ausgabe: posts/marketing4weeks/woche-1 … woche-4 (Plan und Captions: posts/marketing4weeks/README.md)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess, tempfile, datetime
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

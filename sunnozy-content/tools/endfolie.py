@@ -15,6 +15,7 @@ Bereits bearbeitete Reels tragen das Metadaten-Tag comment=endfolie und werden n
     python3 tools/endfolie.py <reel.mp4> ...  # nur diese (müssen in REELS stehen)
 In neuen Reel-Skripten: from endfolie import anhaengen; anhaengen(pfad, set_bild, name, zeile, aufruf)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess, tempfile, json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

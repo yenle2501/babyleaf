@@ -11,6 +11,7 @@ unten, darüber eine weich verlaufende, unscharfe Verlängerung desselben Clips.
     python3 tools/make_reel_follow_back.py tiktok_de tiktok_en   # TikTok-Versionen
 Ausgabe: posts/coming-soon/reels/follow-back/reel_follow_back_<sprache>_9x16.mp4 (+ _titelbild.jpg), Captions im README dort.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m

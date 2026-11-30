@@ -11,6 +11,7 @@ Aufbau (nach posts/instagram/pov-hooks.md):
   Clipende Set-Foto auf Creme mit Name und Teilen (Produkt im Fokus)
   Schluss  Coming soon, Logo; die letzte Blende läuft zurück ins erste Bild, damit das Reel sauber loopt
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

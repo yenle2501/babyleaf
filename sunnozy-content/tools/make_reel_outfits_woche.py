@@ -7,6 +7,7 @@ Clips: die Grok-Babyvideos der Nutzerin aus posts/baby-videos (*_bearbeitet.mp4)
 Schrift: Cormorant Garamond kursiv wie die anderen Reels (keine Schreibschrift).
 Ausgabe: posts/reels/im-shop/reel_outfits_der_woche_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

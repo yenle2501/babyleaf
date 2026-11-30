@@ -5,6 +5,7 @@ Folie 2: "Im Bild"-Folie mit der Set-Praesentation auf Creme, Teileanzahl und Sh
 
 Aufruf: python3 make_paket5.py <foto-ordner> <praesentation-ordner (ohne_logo)> <ausgabeordner>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os
 import instagram_schrift  # noqa: F401  Hausschrift Sacramento fuer alle Instagram-Posts (nicht Anzeigen)
 here = os.path.dirname(os.path.abspath(__file__))

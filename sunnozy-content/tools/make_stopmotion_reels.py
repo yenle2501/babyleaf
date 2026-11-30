@@ -10,6 +10,7 @@ Teile: Set-Fotos aus dem Shop (weisser Hintergrund, hier freigestellt), die frei
 Keine echten Handyfotos. Bewegung im Stop-Motion-Takt (8 Bilder pro Sekunde), Video 30 fps, Musik Alex Morgan (Pixabay).
 Ausgabe: posts/kampagne-weihnachtsbox/rote-box/stopmotion/stopmotion_<box>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

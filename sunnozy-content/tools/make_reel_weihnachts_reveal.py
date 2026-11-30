@@ -10,6 +10,7 @@ Musik «Holiday 01» (Mixkit, lizenzfrei), der Aufbau im Stück fällt auf das E
 Ausgabe: posts/reels/coming-soon/reel_weihnachts_reveal_9x16.mp4 + _titelbild.jpg
 Nur KI-Bilder bzw. Box-Hauptbilder mit KI-Inhalt (keine echten Fotos).
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

@@ -14,6 +14,7 @@ Erzeugt aus ki-roh/ (Canva, Vorlagen = echte sunnozy-Setfotos):
 
 Aufruf: python3 make_baby_alltag.py <paket-ordner>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import sys, os, math, json, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

@@ -9,6 +9,7 @@ Schrift Nunito Sans + Fraunces, keine Schreibschrift, keine fremden Marken, kein
 Ausgabe in rote-box/flatlay/: feed_<box>_1x1.jpg (Katalog-Stil), inhalt_<box>_1x1.jpg («Was ist drin?»),
 zu_offen_<box>_1x1.jpg («Verpackt … und das ist drin»), story_<box>_9x16.jpg (1080 × 1920).
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, glob
 from PIL import Image, ImageDraw, ImageFont
 

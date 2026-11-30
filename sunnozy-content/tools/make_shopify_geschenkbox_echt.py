@@ -7,6 +7,7 @@ Grundbild: KI (Canva) aus den Handyfotos der Nutzerin (posts/produktfotos-gesche
 Die Karte ist die echte Druckvorlage (karte/karte_vorne_freigestellt.png), kein KI-Text.
 Ausgabe: posts/kampagne-weihnachtsbox/shopify-echt/geschenkbox-<box>.jpg (2048 × 2048)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 import numpy as np
 from PIL import Image, ImageFilter

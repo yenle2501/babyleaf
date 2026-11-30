@@ -14,6 +14,7 @@ Neu: je Reel **eine durchgehende Einstellung**, ohne Schnitt:
     python3 tools/make_reel_velours_coming_soon.py [strampeln|strecken]
 Ausgabe: posts/coming-soon/reels/velours/reel_velours_<variante>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance

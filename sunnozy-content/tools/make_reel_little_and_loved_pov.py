@@ -8,6 +8,7 @@ POV-Zeile in weisser Schreibmaschinenschrift am Anfang, Schluss-Text «little an
     python3 tools/make_reel_little_and_loved_pov.py [set|maedchen]
 Ausgabe: posts/coming-soon/reels/little-and-loved/reel_little_and_loved_<variante>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageFilter
 import make_coming_soon_reels as m

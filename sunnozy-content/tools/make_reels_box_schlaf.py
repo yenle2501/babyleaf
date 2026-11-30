@@ -9,6 +9,7 @@ Gleiche Machart wie die Baby-Reels, die gut liefen: schlafendes Baby, langsamer 
 Babybilder: KI (Canva), fiktive Babys, Safe Sleep (Rückenlage, flache Matratze, nichts im Bettchen, keine Mütze/kein Haarband).
 Ausgabe: posts/kampagne-weihnachtsbox/reels-schlaf/reel_<box>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFilter
 import make_coming_soon_reels as m

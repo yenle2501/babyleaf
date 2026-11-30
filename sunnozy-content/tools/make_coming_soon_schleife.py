@@ -10,6 +10,7 @@ Follower/Gefolgt auf dem Bildschirm auf 0 gesetzt. Warm gegradet, leichte Vignet
     python3 tools/make_coming_soon_schleife.py
 Quelle: posts/coming-soon/schleife/original/schleife.mov (iPhone, hochkant). Ausgabe: posts/reels/coming-soon/reel_sunnozy_schleife_9x16.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

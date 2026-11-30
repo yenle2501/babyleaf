@@ -8,6 +8,7 @@ Die Box ist im Shop, deshalb steht der Preis auf der Schlusskarte.
 Clips: posts/baby-videos/weihnachtsbox_mummy_{a,b,c}_bearbeitet.mp4 (unten 200 px mit eingebranntem Text
 weggeschnitten, nachbearbeitet). Ausgabe: posts/kampagne-weihnachtsbox/reels/reel_mummy_<name>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 import make_coming_soon_reels as m
 import make_reels_videos_baby as rv

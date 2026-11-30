@@ -6,6 +6,7 @@ nur kürzer und mit grosser Zahl. Gedacht für die 3 Tage vor dem Launch, danach
     python3 tools/make_reel_countdown.py
 Ausgabe: posts/reels/coming-soon/reel_countdown_<n>_9x16.mp4 + _titelbild.jpg
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 from PIL import Image, ImageDraw
 import make_reel_coming_soon_flacker as fl

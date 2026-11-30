@@ -7,6 +7,7 @@ Bilder: Hauptbild + Einzelteile aus dem Repo (raw.githubusercontent.com), ohne A
 
 Aufruf: python3 shopify_neue_produkte.py <ausgabeordner>  -> je Produkt <handle>.json (productSet-Input)
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import json, math, os, sys
 
 RAW = 'https://raw.githubusercontent.com/yenle2501/babyleaf/claude/wizardly-hawking-e7rppg/sunnozy-content/posts/'

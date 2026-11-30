@@ -10,6 +10,7 @@ Schnitt: Clip 1 (Nähe, Kamera fährt von den Söckchen zum Gesicht) → Clip 2 
 weiche Blenden, Musik Alex Morgan, am Schluss blendet das sunnozy-Logo ein.
 Quellen: posts/reels/pov-mama/original/clip_<n>.mp4 (784 × 1168, KI-Video). Ausgabe: posts/reels/pov-mama/reel_pov_<name>_9x16.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import make_coming_soon_reels as m

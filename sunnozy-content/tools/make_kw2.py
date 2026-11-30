@@ -6,6 +6,7 @@
 Regeln: marke.md, Abschnitt «Instagram ab 21.10.2026». Titel Fraunces, Text Nunito Sans, Produkt füllt das Bild,
 Infos nur auf der letzten Folie. Plan und Captions: posts/instagram/kw2/content-plan.md.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 from PIL import Image, ImageDraw
 import make_kw1 as k

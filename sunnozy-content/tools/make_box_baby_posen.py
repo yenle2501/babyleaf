@@ -7,6 +7,7 @@ Referenz pro Bild: vorlagen-shopify/<name>.jpg (Body links, Hose rechts, aus den
 Ausgabe: posts/kampagne-weihnachtsbox/baby-in-box-kleidung/<name>_9x16.jpg und _4x5.jpg (1080 × 1350),
 dazu uebersicht_<box>.jpg pro Box.
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, glob
 from PIL import Image, ImageFilter, ImageDraw
 import make_coming_soon_reels as m

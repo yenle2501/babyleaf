@@ -7,6 +7,7 @@ Material und wird nicht verwendet; stattdessen lachendes Baby im Set «Princess�
     python3 tools/make_reel_you_loved_it.py
 Ausgabe: posts/contentgpt/reels/reel31_you_loved_it_9x16.mp4
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os
 import make_coming_soon_reels as m
 import make_marketing4weeks as mw

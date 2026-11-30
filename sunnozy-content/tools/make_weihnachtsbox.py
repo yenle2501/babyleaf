@@ -10,6 +10,7 @@ Je Box: 4:5 (1080x1350, Feed), 1:1 (1080x1080, Karussell), 9:16 (1080x1920, Stor
 
 Aufruf: python3 make_weihnachtsbox.py <fotos-ordner> <ausgabe-ordner>
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

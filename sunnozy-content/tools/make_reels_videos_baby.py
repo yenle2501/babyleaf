@@ -10,6 +10,7 @@ Segment: (clip, von, bis, tempo, zoom0, zoom1, fx, fy)
   tempo < 1 = Zeitlupe; zoom 1 = Clip füllt 9:16; fx/fy = Bildmitte (Anteil der Clipbreite/-höhe)
 texte: eine Liste pro Segment (Zeilen) oder None = Text des vorherigen Segments bleibt stehen
 """
+import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
 import os, sys, subprocess
 from PIL import Image, ImageDraw
 import make_coming_soon_reels as m
