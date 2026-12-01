@@ -22,6 +22,9 @@ def _laden():
     neu30 = os.path.join(POSTS, 'coming-soon', 'umzug_2026-11-30.json')
     if _EXISTS(neu30):
         karten.append({os.path.join(ROOT, a): os.path.join(ROOT, z) for a, z in json.load(open(neu30)).items()})
+    dup = os.path.join(POSTS, 'coming-soon', 'umzug_2026-12-01_duplikate.json')     # gelöschte Duplikate → behaltene Kopie
+    if _EXISTS(dup):
+        karten.append({os.path.join(ROOT, a): os.path.join(ROOT, z) for a, z in json.load(open(dup)).items()})
     # Ketten auflösen: alt → zwischen → neu
     alle = {}
     for k in karten:
