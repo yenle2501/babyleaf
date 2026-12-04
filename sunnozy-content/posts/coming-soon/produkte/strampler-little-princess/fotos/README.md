@@ -6,7 +6,7 @@
 |---|---|
 | `shop/` | Shop-Hauptbild 2048×2048 (am Holzbügel), mit und ohne sunnozy-Logo |
 | `praesentation/` | dieselbe Präsentation, mit und ohne Logo |
-| `marktplatz/` | Hauptbild Galaxus/Amazon auf Reinweiss 2000×2000; `einzelteile/` mit jedem Teil einzeln |
+| `marktplatz/` | Hauptbild Galaxus/Amazon auf Reinweiss 2000×2000 (seit 4.12.2026 neu aus dem Originalfoto: Hintergrund mit Gemini auf Reinweiss, Logo und Artikelnummer weg, hochgerechnet); `einzelteile/` mit jedem Teil einzeln |
 | `instagram/` | Feed 4:5 und Story 9:16 mit «Coming soon»; Baby-Foto im Handyfoto-Stil (`_baby_4x5`, rosa Strampler «Little Princess»), dazu mit Etikett «Coming soon» |
 | `ads/` | Meta-Anzeigen 1:1, 9:16 und 4:5 mit Baby-Foto, «Coming soon», «Bald im Shop» |
 
