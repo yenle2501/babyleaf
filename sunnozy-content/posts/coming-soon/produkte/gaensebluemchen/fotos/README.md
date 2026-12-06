@@ -33,3 +33,15 @@ Die 3 Clips unterscheiden sich nur wenig (kleine Hand- und Mundbewegungen, bei C
 > #sunnozy #erstausstattung #babyschweiz #geburtsgeschenk #neugeboren #babyset
 
 Erstellt mit `tools/make_set_video.py --set=gaensebluemchen`.
+
+
+## Marktplatz-Bilder neu (6.12.2026)
+
+Alle Bilder auf Reinweiss, 2000×2000, neu aus dem Originalfoto `originalFotos/gaensebluemchen_baby_girl_8teilig.jpg` erstellt, weil die vorherigen KI-Bilder nicht korrekt waren. Die Einzelteile liegen zusätzlich mit gleichen Namen in `shopify-zusatzbilder-set-praesentation/gaensebluemchen/` (alte Versionen ersetzt). 
+
+- `marktplatz/gaensebluemchen_hauptbild_weiss.jpg`: ganzes Set (8 Teile), flach gelegt
+- `marktplatz/einzelteile/`: `kapuzentuch`, `body`, `strampler`, `muetze`, `socken`, `faeustlinge`, `rassel`, `laetzchen`
+
+Mit Gemini erstellt und mit Real-ESRGAN hochgerechnet. Logo und Artikelnummer vorher entfernt. Erfundene Etikett-Texte wurden leer retuschiert.
+
+**KI-Bilder prüfen:** Prints, Farben, Texte und Formen mit der echten Ware vergleichen.

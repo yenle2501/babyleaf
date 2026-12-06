@@ -14,3 +14,15 @@ Shop-, Instagram- und Ads-Bilder zeigen das **echte Produkt**, keine KI. Die Fot
 **Noch offen** (Canva-KI war gesperrt): Marktplatz-Bild (das Foto zeigt Stange und Bügel, deshalb braucht es eine KI-Flatlay), Baby-Foto im Handyfoto-Stil, KI-Präsentation.
 
 Erstellt mit `tools/make_coming_soon_set.py gerippt-beige-baer`.
+
+
+## Marktplatz-Bilder neu (6.12.2026)
+
+Alle Bilder auf Reinweiss, 2000×2000, neu aus dem Originalfoto `originalFotos/gerippt_beige_baer_3teilig_buegel.jpg` erstellt, weil die vorherigen KI-Bilder nicht korrekt waren. 
+
+- `marktplatz/little-bear-gerippt_hauptbild_weiss.jpg`: ganzes Set (3 Teile), flach gelegt
+- `marktplatz/einzelteile/`: `baerenmuetze`, `wickelbody`, `fusshose`
+
+Mit Gemini erstellt und mit Real-ESRGAN hochgerechnet. Logo und Artikelnummer vorher entfernt. Erfundene Etikett-Texte wurden leer retuschiert.
+
+**KI-Bilder prüfen:** Prints, Farben, Texte und Formen mit der echten Ware vergleichen.

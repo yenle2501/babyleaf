@@ -13,3 +13,15 @@
 **KI-Bilder prüfen:** Präsentation, Marktplatz-Bild, Einzelteile und Baby-Foto sind mit Canva-KI aus dem echten Foto erstellt. Teile, Farben und Prints mit dem echten Set vergleichen. Schrift «Cool Dude» und «here comes TROUBLE!» prüfen; die KI schreibt sie nicht immer sauber. Kleine Fantasie-Etiketten am Kragen sind wegretuschiert. Das Einzelbild vom Lätzchen fehlt noch (Canva-Kontingent), folgt nach. Beim Posten der Baby-Fotos «Mit KI erstellt» einschalten.
 
 Erstellt mit `KI=<canva-export> tools/make_coming_soon_set.py dino-cool-dude`.
+
+
+## Marktplatz-Bilder neu (6.12.2026)
+
+Alle Bilder auf Reinweiss, 2000×2000, neu aus dem Originalfoto `originalFotos/dino_cool_dude_6teilig.jpg` erstellt, weil die vorherigen KI-Bilder nicht korrekt waren. 
+
+- `marktplatz/dino-cool-dude_hauptbild_weiss.jpg`: ganzes Set (6 Teile), flach gelegt
+- `marktplatz/einzelteile/`: `strampler_regenbogen`, `body_cool_dude`, `muetze_dino`, `fusshose`, `kapuzentuch`, `laetzchen`
+
+Mit Gemini erstellt und mit Real-ESRGAN hochgerechnet. Logo und Artikelnummer vorher entfernt. Erfundene Etikett-Texte wurden leer retuschiert.
+
+**KI-Bilder prüfen:** Prints, Farben, Texte und Formen mit der echten Ware vergleichen.
