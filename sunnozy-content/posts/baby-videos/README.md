@@ -157,3 +157,14 @@ Vor dem Posten prüfen:
 - Das Baby wirkt schläfrig. Nicht mit Schlaf-Text oder Schlafkontext posten, wenn im Bild Kissen, Decke oder Tannzapfen liegen (siehe Hinweise in `referenzen_woche47/README.md`).
 - Bei einigen Fotos hält ein Elternteil das Baby oder es liegt im Kinderwagen/Korb: dort passt die Streck-Bewegung weniger, einzeln anschauen.
 - Prints mit dem echten Set vergleichen. Beim Posten «Mit KI erstellt» einschalten.
+
+## Dezember «Mimik» und «Strecken» (08.12.2026)
+
+`dez_<foto>_<prompt>.mp4`: 30 Videos aus den Fotos in `Downloads\SUNNO\neu-baby-photos-Dezember` (Kopie auf dem PC in `Downloads\SUNNO\neu-baby-videos-Dezember`, dort ohne `dez_`). Grok Imagine, 720p, 10 s. Prompt je nach Foto: wache Babys «Mimik» (Händchen am Mund, Blick zur Seite, langsames Blinzeln), schlafende Babys und Beine-Details «Strecken». 14 × Mimik, 16 × Strecken. Prompts: Projekt-Doc `reels/grok-baby-videos-referenzen.md`.
+
+Nicht animiert (Safe Sleep): `02a`, `02c`, `07a` (Bauchlage), `02b`, `02d` (Details der Bauchlage-Fotos), `07c` (Haarband), `09a` (Decke über den Beinen), `12a` (Kuscheltier), `14a` (Teddy neben dem Baby).
+
+Vor dem Posten prüfen:
+- Bei den Details (`*b_detail_*`, `01d`, `07d`) zoomt Grok oft heraus und zeigt das ganze Baby statt nur Beine oder Hand.
+- `01d`, `04b` und `05b` (Mimik): das Stirnrunzeln wird kurz zu einer Weinen-Grimasse. Schneiden oder nicht verwenden.
+- Prints mit dem echten Set vergleichen. Beim Posten «Mit KI erstellt» einschalten.
