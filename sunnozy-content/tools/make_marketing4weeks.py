@@ -11,7 +11,7 @@ Babys ohne Kuscheltier/Decke/Haarband im Bett), keine erfundenen Bewertungen ode
 Ausgabe: posts/marketing4weeks/woche-1 … woche-4 (Plan und Captions: posts/marketing4weeks/README.md)
 """
 import umzug  # noqa: F401  alte Pfade nach den Umzügen (09.11., 30.11.2026) finden
-import os, sys, subprocess, tempfile, datetime
+import os, glob, sys, subprocess, tempfile, datetime
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import make_coming_soon_reels as m
 import make_content_kw1 as k1
@@ -39,6 +39,8 @@ FRE = lambda k: os.path.join(CS, 'marktplatz-galaxus-amazon', 'freigestellt', f'
 FRE2 = lambda k: os.path.join(CS, k, 'marktplatz', f'{k}_freigestellt.png')
 TEIL = lambda s, t: os.path.join(CS, 'marktplatz-galaxus-amazon', 'einzelteile', f'set_{s}', f'set_{s}_{t}.jpg')
 HAUPT = lambda k: os.path.join(CS, 'produktfotos-set-praesentation', 'hauptbilder_2048', 'ohne_logo', f'set_{k}_quadratisch.jpg')
+# Shopify-Zusatzbilder (2048 px, scharf): produkte/<produkt>/fotos/shopify-zusatzbilder-set-praesentation/<set>/<teil>.jpg
+ZB = lambda s, t: glob.glob(os.path.join(P, 'coming-soon', 'produkte', '*', 'fotos', 'shopify-zusatzbilder-set-praesentation', s, t + '.jpg'))[0]
 VELOURS_FOTO = os.path.join(P, 'coming-soon', 'reels', 'velours', 'original', 'produktfoto_velours.png')
 VELOURS = lambda c: os.path.join(P, 'coming-soon', 'reels', 'velours', 'original', c)
 R5 = lambda c: os.path.join(VID, 'runde5', 'bearbeitet', c)
@@ -335,6 +337,16 @@ def end_collage(namen):
     return p
 
 
+def zb_collage(bilder):
+    """2×2-Collage aus Zusatzbildern (formatfüllend, Creme-Rand) für die Endfolie."""
+    c = Image.new('RGB', (1000, 1000), CREME)
+    for k, b in enumerate(bilder[:4]):
+        c.paste(fuellen(laden(b), 485, 485), ((k % 2) * 505 + 5, (k // 2) * 505 + 5))
+    p = os.path.join(tempfile.gettempdir(), 'm4w_zb_' + '_'.join(os.path.basename(os.path.dirname(b)) for b in bilder[:4]) + '.jpg')
+    c.save(p, quality=94)
+    return p
+
+
 CS_KARTE = lambda namen, name='coming soon to sunnozy', zeile='coming soon': (end_collage(namen), name, zeile, CS_AUFRUF)
 LIVE_KARTE = lambda namen: (end_collage(namen), 'our newborn sets', 'now live', SHOP)
 MAIN4 = ['Best Family', 'Little Princess', 'Bunny', 'Whale']
@@ -343,14 +355,16 @@ POV, DUN = 'pov', 'dunkel'
 
 # ---------- Videos ----------
 def tag01_reel_teaser():
+    """Detail- und Baby-Bilder aus den Shopify-Zusatzbildern, nur sanfter Zoom (bleibt scharf)."""
     video(1, 'tag01_reel_teaser', [
-        ('bild', TEIL('best_family', 'body'), 2.2, 2.4, 2.8, 0.5, 0.42),
-        ('bild', TEIL('prinzessin_krone', 'kapuzentuch'), 2.2, 2.2, 2.6, 0.5, 0.35),
-        ('bild', VELOURS_FOTO, 2.2, 2.6, 3.0, 0.24, 0.43),
-        ('bild', TEIL('hase_rosa', 'body'), 2.2, 2.2, 2.6, 0.5, 0.45),
-        ('bild', VELOURS_FOTO, 2.6, 1.6, 1.0, 0.48, 0.45)],
+        ('bild', ZB('best_family', 'nah_hand'), 2.4, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('gaensebluemchen', 'baby'), 2.1, 1.0, 1.08, 0.5, 0.4),
+        ('bild', ZB('hase_rosa', 'nah_hand'), 2.1, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('hello_schmetterling', 'nah_kragen'), 2.1, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('teddy_creme', 'baby'), 2.6, 1.08, 1.0, 0.5, 0.4)],
         [(0, 3.2, ['warning: these little', 'outfits might steal', 'your heart'], '🤍', 1380, POV), (8.0, None, ['something beautiful', 'is coming'], '🤍', 1420, POV)],
-        CS_KARTE(MAIN4, 'something beautiful'))
+        (zb_collage([ZB('best_family', 'baby'), ZB('hase_rosa', 'baby'), ZB('gaensebluemchen', 'baby'), ZB('teddy_creme', 'baby')]),
+         'something beautiful', 'coming soon', CS_AUFRUF))
 
 
 def tag02_tiktok_getting_ready():
@@ -362,16 +376,17 @@ def tag02_tiktok_getting_ready():
 
 
 def tag03_tiktok_details():
-    """Auch als Reel an Tag 13."""
+    """Auch als Reel an Tag 13. Nahaufnahmen aus den Shopify-Zusatzbildern, nur sanfter Zoom (bleibt scharf)."""
     video(1, 'tag03_tiktok_details', [
-        ('bild', TEIL('best_family', 'strampler'), 1.9, 1.8, 2.3, 0.5, 0.35),
-        ('bild', TEIL('prinzessin_krone', 'body'), 1.9, 2.2, 2.6, 0.5, 0.45),
-        ('bild', TEIL('wal_blau', 'laetzchen'), 1.9, 1.15, 1.35, 0.5, 0.5),
-        ('bild', VELOURS_FOTO, 1.9, 2.6, 3.0, 0.5, 0.25),
-        ('bild', TEIL('hase_rosa', 'muetze'), 1.9, 1.6, 2.0, 0.5, 0.5),
-        ('bild', VELOURS_FOTO, 2.0, 2.4, 2.8, 0.2, 0.88)],
+        ('bild', ZB('best_family', 'nah_print'), 2.0, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('hase_rosa', 'nah_print'), 1.9, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('hello_schmetterling', 'nah_stickerei'), 1.9, 1.0, 1.06, 0.62, 0.5),
+        ('bild', ZB('gaensebluemchen', 'nah_print'), 1.9, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('teddy_rosa_punkte', 'nah_hand'), 1.9, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('hello_world_blatt', 'nah_print'), 2.2, 1.08, 1.0, 0.5, 0.5)],
         [(0, 3.2, ['wait until you see', 'this little detail'], '👀', 1420, POV), (8.6, None, ['little details,', 'lots of love'], '🤍', 1420, POV)],
-        CS_KARTE(MAIN4))
+        (zb_collage([ZB('best_family', 'nah_hand'), ZB('hase_rosa', 'nah_hand'), ZB('hello_schmetterling', 'nah_hand'), ZB('teddy_creme', 'nah_hand')]),
+         'coming soon to sunnozy', 'coming soon', CS_AUFRUF))
 
 
 def tag04_tiktok_pink_or_beige():

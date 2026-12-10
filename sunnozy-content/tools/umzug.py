@@ -42,7 +42,7 @@ def _laden():
         if os.path.basename(a) == os.path.basename(z):
             gruppen.setdefault(da, set()).add(dz)
     for da, ziele in gruppen.items():
-        if len(ziele) == 1:
+        if len(ziele) == 1 and not _EXISTS(da):      # nur Ordner, die es nicht mehr gibt (sonst landen neue Ausgaben falsch)
             _ORDNER[da] = next(iter(ziele))
 
 
