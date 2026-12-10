@@ -113,7 +113,7 @@ def einpassen(im, b, h):
 def fuellen(im, b, h, fx=0.5, fy=0.5, zoom=1.0):
     im = im.convert('RGB'); s = max(b / im.width, h / im.height) * zoom; cw, ch = b / s, h / s
     x0 = min(max(fx * im.width - cw / 2, 0), im.width - cw); y0 = min(max(fy * im.height - ch / 2, 0), im.height - ch)
-    return im.resize((b, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+    return im.resize((b, h), Image.LANCZOS, box=(max(x0, 0), max(y0, 0), min(x0 + cw, im.width), min(y0 + ch, im.height)))
 
 
 def schatten_setzen(c, im, x, y, r=26, a=70):
@@ -337,6 +337,28 @@ def end_collage(namen):
     return p
 
 
+def hoch(b):
+    """Quadratisches Studio-Bild ganz zeigen: oberste/unterste Zeilen nach oben/unten strecken und weich zeichnen (9:16, nichts abgeschnitten)."""
+    im = laden(b).convert('RGB')
+    g = im.convert('L').resize((64, im.height), Image.BOX)
+    unten = im.height
+    while min(g.crop((0, 0, 64, 1)).getdata()) < 250 and unten > im.height * 0.8 and min(g.crop((0, unten - 1, 64, unten)).getdata()) > 250:   # weisse Ränder (Upscaling) weg
+        unten -= 1
+    if unten < im.height:
+        im = im.crop((0, 0, im.width, unten - 4))
+    w = im.width; h = round(w * 16 / 9); y0 = (h - im.height) // 2; y1 = h - y0 - im.height
+    c = Image.new('RGB', (w, h))
+    c.paste(im.crop((0, 0, w, 8)).resize((w, y0 + 200), Image.BILINEAR).filter(ImageFilter.GaussianBlur(40)), (0, 0))
+    c.paste(im.crop((0, im.height - 8, w, im.height)).resize((w, y1 + 200), Image.BILINEAR).filter(ImageFilter.GaussianBlur(40)), (0, h - y1 - 200))
+    maske = Image.new('L', im.size, 255); rand = 160
+    for i in range(rand):
+        a = int(255 * i / rand); maske.paste(a, (0, i, w, i + 1)); maske.paste(a, (0, im.height - 1 - i, w, im.height - i))
+    c.paste(im, (0, y0), maske)
+    ziel = os.path.join(tempfile.gettempdir(), 'm4w_hoch_' + os.path.basename(os.path.dirname(b)) + '_' + os.path.basename(b))
+    c.save(ziel, quality=95)
+    return ziel
+
+
 def zb_collage(bilder):
     """2×2-Collage aus Zusatzbildern (formatfüllend, Creme-Rand) für die Endfolie."""
     c = Image.new('RGB', (1000, 1000), CREME)
@@ -355,15 +377,15 @@ POV, DUN = 'pov', 'dunkel'
 
 # ---------- Videos ----------
 def tag01_reel_teaser():
-    """Detail- und Baby-Bilder aus den Shopify-Zusatzbildern, nur sanfter Zoom (bleibt scharf)."""
+    """Nur Produktbilder aus den Shopify-Zusatzbildern (keine Babys), ganz gezeigt, sanfter Zoom (bleibt scharf)."""
     video(1, 'tag01_reel_teaser', [
-        ('bild', ZB('best_family', 'nah_hand'), 2.4, 1.0, 1.10, 0.5, 0.5),
-        ('bild', ZB('gaensebluemchen', 'baby'), 2.1, 1.0, 1.08, 0.5, 0.4),
-        ('bild', ZB('hase_rosa', 'nah_hand'), 2.1, 1.0, 1.10, 0.5, 0.5),
-        ('bild', ZB('hello_schmetterling', 'nah_kragen'), 2.1, 1.0, 1.10, 0.5, 0.5),
-        ('bild', ZB('teddy_creme', 'baby'), 2.6, 1.08, 1.0, 0.5, 0.4)],
-        [(0, 3.2, ['warning: these little', 'outfits might steal', 'your heart'], '🤍', 1380, POV), (8.0, None, ['something beautiful', 'is coming'], '🤍', 1420, POV)],
-        (zb_collage([ZB('best_family', 'baby'), ZB('hase_rosa', 'baby'), ZB('gaensebluemchen', 'baby'), ZB('teddy_creme', 'baby')]),
+        ('bild', hoch(ZB('best_family', 'body')), 2.4, 1.0, 1.08, 0.5, 0.5),
+        ('bild', hoch(ZB('teddy_rosa_punkte', 'strampler')), 2.1, 1.0, 1.08, 0.5, 0.5),
+        ('bild', ZB('hello_schmetterling', 'nah_kragen'), 2.1, 1.0, 1.08, 0.5, 0.5),
+        ('bild', hoch(ZB('prinzessin_krone', 'body')), 2.1, 1.0, 1.08, 0.5, 0.5),
+        ('bild', hoch(ZB('teddy_creme', 'body')), 2.6, 1.08, 1.0, 0.5, 0.5)],
+        [(0, 3.2, ['warning: these little', 'outfits might steal', 'your heart'], '🤍', 1440, POV), (8.0, None, ['something beautiful', 'is coming'], '🤍', 1460, POV)],
+        (zb_collage([ZB('best_family', 'body'), ZB('hase_rosa', 'body'), ZB('prinzessin_krone', 'body'), ZB('teddy_creme', 'body')]),
          'something beautiful', 'coming soon', CS_AUFRUF))
 
 
@@ -382,10 +404,10 @@ def tag03_tiktok_details():
         ('bild', ZB('hase_rosa', 'nah_print'), 1.9, 1.0, 1.10, 0.5, 0.5),
         ('bild', ZB('hello_schmetterling', 'nah_stickerei'), 1.9, 1.0, 1.06, 0.62, 0.5),
         ('bild', ZB('gaensebluemchen', 'nah_print'), 1.9, 1.0, 1.10, 0.5, 0.5),
-        ('bild', ZB('teddy_rosa_punkte', 'nah_hand'), 1.9, 1.0, 1.10, 0.5, 0.5),
+        ('bild', ZB('bauernhof', 'nah_print'), 1.9, 1.0, 1.10, 0.5, 0.5),
         ('bild', ZB('hello_world_blatt', 'nah_print'), 2.2, 1.08, 1.0, 0.5, 0.5)],
         [(0, 3.2, ['wait until you see', 'this little detail'], '👀', 1420, POV), (8.6, None, ['little details,', 'lots of love'], '🤍', 1420, POV)],
-        (zb_collage([ZB('best_family', 'nah_hand'), ZB('hase_rosa', 'nah_hand'), ZB('hello_schmetterling', 'nah_hand'), ZB('teddy_creme', 'nah_hand')]),
+        (zb_collage([ZB('best_family', 'nah_print'), ZB('hase_rosa', 'nah_print'), ZB('gaensebluemchen', 'nah_print'), ZB('hello_schmetterling', 'nah_kragen')]),
          'coming soon to sunnozy', 'coming soon', CS_AUFRUF))
 
 
