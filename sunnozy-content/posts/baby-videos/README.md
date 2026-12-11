@@ -168,3 +168,11 @@ Vor dem Posten prüfen:
 - Bei den Details (`*b_detail_*`, `01d`, `07d`) zoomt Grok oft heraus und zeigt das ganze Baby statt nur Beine oder Hand.
 - `01d`, `04b` und `05b` (Mimik): das Stirnrunzeln wird kurz zu einer Weinen-Grimasse. Schneiden oder nicht verwenden.
 - Prints mit dem echten Set vergleichen. Beim Posten «Mit KI erstellt» einschalten.
+
+## Dezember «Weit-Nah-Weit» (11.12.2026)
+
+22 Grok-Videos (10 s, 720p) aus `Downloads\SUNNO\neu-baby-photos-Dezember`, Dateien `dez_<foto>_weit-nah-weit.mp4`.
+Prompt: Projekt-Doc `reels/grok-prompt-weit-nah-weit.md` (Variante v9b): Totale → harter Schnitt Nahaufnahme (~3,5 s) → harter Schnitt zurück zur Totale (~7 s), loopbar.
+
+- Übersprungen (Safe Sleep): 20a, 32a (schläft auf der Seite), 30a, 35a (Bauchlage).
+- Vor dem Posten prüfen: In den Nahaufnahmen von 22a, 23a, 37a und 39a wirken die Augen geschlossen (Baby muss wach sein) → nicht verwenden oder nur Totale nutzen. 18a: zweiter Schnitt kaum sichtbar.
