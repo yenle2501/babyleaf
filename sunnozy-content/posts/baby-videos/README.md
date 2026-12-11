@@ -176,3 +176,12 @@ Prompt: Projekt-Doc `reels/grok-prompt-weit-nah-weit.md` (Variante v9b): Totale 
 
 - Übersprungen (Safe Sleep): 20a, 32a (schläft auf der Seite), 30a, 35a (Bauchlage).
 - Vor dem Posten prüfen: In den Nahaufnahmen von 22a, 23a, 37a und 39a wirken die Augen geschlossen (Baby muss wach sein) → nicht verwenden oder nur Totale nutzen. 18a: zweiter Schnitt kaum sichtbar.
+
+## Dezember «Mimik + Weit-Nah-Weit» (12.12.2026)
+
+22 Grok-Videos (10 s, 720p) aus denselben Fotos wie «Weit-Nah-Weit», Dateien `dez_<foto>_mimik-weit-nah-weit.mp4`.
+Prompt: Projekt-Doc `reels/grok-prompt-weit-nah-weit.md` (Variante v11): Schnittfolge Totale → Nah → Totale, dazu Mimik (Hand zum Mund, Nuckeln an den Fingern, Blick zur Seite, Brauen kurz hoch). Kein Stirnrunzeln mehr (führte bei «Mimik» zu Weingesichtern).
+
+- Die Augen sind jetzt in allen Nahaufnahmen offen (Problem aus «Weit-Nah-Weit» gelöst).
+- 33a: Die Totale ist seitlich statt von oben, wirkt etwas schräg.
+- 7 Videos mussten neu gemacht werden, weil Grok sie beim ersten Mal nicht fertig gerendert hat.
