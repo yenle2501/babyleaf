@@ -185,3 +185,6 @@ Prompt: Projekt-Doc `reels/grok-prompt-weit-nah-weit.md` (Variante v11): Schnitt
 - Die Augen sind jetzt in allen Nahaufnahmen offen (Problem aus «Weit-Nah-Weit» gelöst).
 - 33a: Die Totale ist seitlich statt von oben, wirkt etwas schräg.
 - 7 Videos mussten neu gemacht werden, weil Grok sie beim ersten Mal nicht fertig gerendert hat.
+- Nachtrag 12.12.2026: 7 weitere Videos aus den neuen Fotos 41a–48a (41a, 42a, 44a, 45a, 46a, 47a, 48a).
+  - Übersprungen: 43a (Bauchlage).
+  - Prüfen: 42a – Baby wirkt in der Totale schläfrig, Augen fast zu. 48a – Baby nuckelt an Papas Finger statt an der eigenen Hand.
