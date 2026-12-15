@@ -1,13 +1,11 @@
-"""Ads mit Preis für die Coming-soon-Produkte (Shopify-Entwürfe), Wunsch der Nutzerin vom 15.12.2026.
+"""Produkt-Ads mit Preis (Vorlage der Nutzerin vom 15.12.2026, Farben für nach Weihnachten).
 
-Pro Produkt zwei Formate:
-  feed_4x5/<handle>.jpg     1080×1350 (Instagram/Facebook Feed)
-  story_9x16/<handle>.jpg   1080×1920 (Story/Reels-Platzierung)
+Aufbau wie die Vorlage (quadratisch 1080×1080):
+  links  Shopify-Hauptbild (ads/shopbilder/<handle>.jpg), Shoplogo oben links weggemalt, Preis-Plakette oben links
+  rechts schmale Spalte: Logo senkrecht, Alter, Name, «x pieces · 100% cotton», Lieferwagen + Gratisversand
+Kein «coming soon». Texte Englisch. Preis, Grössen, Material und Gratisversand (Schweiz ab CHF 50) aus Shopify.
 
-Bild: Shopify-Hauptbild (ads/shopbilder/<handle>.jpg), Shoplogo oben links weggemalt, unser Logo unten.
-Preis: aus Shopify (Stand in PRODUKTE unten, CHF). Text Englisch, keine ungeprüften Aussagen.
-
-    python3 tools/make_coming_soon_ads.py
+    python3 tools/make_coming_soon_ads.py      → posts/coming-soon/ads/<handle>.jpg
 """
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -17,41 +15,41 @@ ROOT = m.ROOT
 ADS = os.path.join(m.POSTS, 'coming-soon', 'ads')
 QUELLE = os.path.join(ADS, 'shopbilder')
 FONT = lambda w, g: ImageFont.truetype(os.path.join(ROOT, 'fonts', f'nunitosans-{w}.ttf'), int(g))
-CREME, DUNKEL, GRAU, ROSE = (250, 246, 240), (62, 48, 40), (125, 110, 100), (214, 172, 166)
 
-# handle: (Name, Zeile, Hook, Preis CHF aus Shopify am 15.12.2026)
+# Farben nach Weihnachten: kühles, ruhiges Januar-Grau-Blau statt Rot/Grün
+SPALTE, TINTE, GRAU, LINIE, PLAKETTE = (236, 239, 241), (40, 49, 58), (92, 104, 114), (196, 204, 210), (44, 56, 68)
+S, LB = 1080, 775                     # Kantenlänge, Breite der Bildfläche links
+GRATIS = ['free shipping in', 'Switzerland from', 'CHF 50']
+
+# handle: (Name, Teile/Material, Alter, Preis CHF) – Stand Shopify 15.12.2026
 PRODUKTE = {
-    'erstausstattung-set-best-family-teddy': ('«Best Family» Teddy', 'newborn set · 8 pieces', 'made for the best family', 34.90),
-    'erstausstattung-set-bauernhof': ('«Farm»', 'newborn set · 8 pieces', 'little farm friends for your little one', 34.90),
-    'erstausstattung-set-i-love-dogs': ('«I love Dogs»', 'newborn set · 8 pieces', 'for the tiniest dog lover', 34.90),
-    'erstausstattung-set-wal-blau': ('«Whale» light blue', 'newborn set · 8 pieces', 'just swimming into the world', 34.90),
-    'erstausstattung-set-i-love-dad-mom': ('«I love Dad Mom»', 'newborn set · 6 pieces', 'the outfit that says it all', 30.40),
-    'erstausstattung-set-dino-cool-dude': ('«Cool Dude» Dino', 'newborn set · 6 pieces', 'for your little cool dude', 30.40),
-    'erstausstattung-set-born-in-2027-rosa': ('«Born in 2027» pink', 'newborn set · 6 pieces', 'for the little ones of 2027', 30.40),
-    'erstausstattung-set-waldbaer-creme': ('«Forest Bear» cream', 'newborn set · 5 pieces', 'little bear, big adventures', 28.40),
-    'erstausstattung-set-eisbaer-taupe': ('«Polar Bear» taupe', 'newborn set · 5 pieces', 'cosy layers for winter babies', 28.40),
-    'erstausstattung-set-smile-salbeigruen': ('«Smile» sage green', 'newborn set · 3 pieces with hooded towel', 'a little smile in sage green', 22.90),
-    'erstausstattung-set-weltall-3-teilig': ('«Little One» Space', 'newborn set · 3 pieces', 'to the moon and back', 18.90),
-    'erstausstattung-set-blumenwiese-musselin': ('«Flower Meadow» muslin', 'newborn set · 3 pieces with headband', 'wildflowers for your little one', 18.90),
-    'erstausstattung-set-beautiful-gaensebluemchen': ('«Beautiful» Daisy', 'newborn set · 3 pieces', 'as sweet as a daisy', 18.90),
-    'strampler-3er-set-kirschen': ('«Cherries»', 'set of 3 sleepsuits', 'three sleepsuits, so many cherries', 24.90),
-    'strampler-3er-set-naturtoene': ('«Natural Tones»', 'set of 3 sleepsuits', 'calm colours for calm days', 24.90),
-    'strampler-3er-set-waldtiere': ('«Woodland Animals»', 'set of 3 sleepsuits', 'little woodland friends', 24.90),
-    'strampler-3er-set-segelboote': ('«Sailing Boats»', 'set of 3 sleepsuits', 'ahoy, little one', 24.90),
-    'strampler-set-blumen-hase': ('«Flowers & Bunny»', '2 sleepsuits with headband', 'flowers, bunnies and you', 20.90),
-    'strampler-set-kaetzchen-tulpen': ('«Kitten & Tulips»', '2 sleepsuits with hat', 'purr-fectly sweet', 20.90),
-    'strampler-set-sweet-home': ('«Sweet Home»', '2 sleepsuits with hat', 'welcome home, little one', 20.90),
-    'strampler-velours-creme': ('«Velours» cream', 'sleepsuit with puff sleeves & ruffles', 'puff sleeves and tiny ruffles', 20.90),
-    'baby-hosen-3er-set-baeren': ('«Bears»', 'set of 3 baby trousers', 'three little bear trousers', 19.90),
-    'baby-hosen-3er-set-herzen': ('«Hearts»', 'set of 3 baby trousers', 'made with lots of hearts', 19.90),
-    'baby-knotenmuetzen-3er-set-baer': ('«Bear» knot hats', 'set of 3 hats', 'first hats, tiny knots', 7.99),
-    'baby-muetzen-3er-set-schleifen': ('«Bows» hats', 'set of 3 hats', 'tiny bows for tiny heads', 7.99),
-    'turban-muetzen-3er-set-schleife': ('Turban hats with bow', 'set of 3 hats', 'little turbans, big bows', 7.99),
+    'erstausstattung-set-best-family-teddy': ('Best Family Teddy Set', '8 pieces · 100% cotton', '0–6 months', 34.90),
+    'erstausstattung-set-bauernhof': ('Farm Set', '8 pieces · 100% cotton', '0–6 months', 34.90),
+    'erstausstattung-set-i-love-dogs': ('I love Dogs Set', '8 pieces · 100% cotton', '0–6 months', 34.90),
+    'erstausstattung-set-wal-blau': ('Whale Set', '8 pieces · 100% cotton', '0–6 months', 34.90),
+    'erstausstattung-set-i-love-dad-mom': ('I love Dad Mom Set', '6 pieces · 100% cotton', '0–6 months', 30.40),
+    'erstausstattung-set-dino-cool-dude': ('Cool Dude Dino Set', '6 pieces · 100% cotton', '0–6 months', 30.40),
+    'erstausstattung-set-born-in-2027-rosa': ('Born in 2027 Set', '6 pieces · 100% cotton', '0–6 months', 30.40),
+    'erstausstattung-set-waldbaer-creme': ('Forest Bear Set', '5 pieces · 100% cotton', '0–6 months', 28.40),
+    'erstausstattung-set-eisbaer-taupe': ('Polar Bear Set', '5 pieces · 100% cotton', '0–6 months', 28.40),
+    'erstausstattung-set-smile-salbeigruen': ('Smile Set', '3 pieces · 100% cotton', '0–6 months', 22.90),
+    'erstausstattung-set-weltall-3-teilig': ('Little One Space Set', '3 pieces · 100% cotton', 'newborn–3 months', 18.90),
+    'erstausstattung-set-blumenwiese-musselin': ('Flower Meadow Set', '3 pieces · 100% cotton', 'newborn–3 months', 18.90),
+    'erstausstattung-set-beautiful-gaensebluemchen': ('Beautiful Daisy Set', '3 pieces · 100% cotton', 'newborn–3 months', 18.90),
+    'strampler-3er-set-kirschen': ('Cherry Sleepsuits', 'set of 3 · 100% cotton', '0–9 months', 24.90),
+    'strampler-3er-set-naturtoene': ('Natural Tones Sleepsuits', 'set of 3 · 100% cotton', '0–9 months', 24.90),
+    'strampler-3er-set-waldtiere': ('Woodland Sleepsuits', 'set of 3 · 100% cotton', '0–9 months', 24.90),
+    'strampler-3er-set-segelboote': ('Sailing Boat Sleepsuits', 'set of 3 · 100% cotton', '0–9 months', 24.90),
+    'strampler-set-blumen-hase': ('Flowers & Bunny Sleepsuits', '3 pieces · 100% cotton', '0–9 months', 20.90),
+    'strampler-set-kaetzchen-tulpen': ('Kitten & Tulips Sleepsuits', '3 pieces · 100% cotton', '0–9 months', 20.90),
+    'strampler-set-sweet-home': ('Sweet Home Sleepsuits', '3 pieces · 100% cotton', '0–9 months', 20.90),
+    'strampler-velours-creme': ('Velours Sleepsuit', 'velour · puff sleeves', '0–9 months', 20.90),
+    'baby-hosen-3er-set-baeren': ('Bear Trousers', 'set of 3 · 100% cotton', '0–9 months', 19.90),
+    'baby-hosen-3er-set-herzen': ('Heart Trousers', 'set of 3 · 100% cotton', '0–9 months', 19.90),
+    'baby-knotenmuetzen-3er-set-baer': ('Bear Knot Hats', 'set of 3 · 100% cotton', '0–6 months', 7.99),
+    'baby-muetzen-3er-set-schleifen': ('Bow Hats', 'set of 3 · 100% cotton', '0–6 months', 7.99),
+    'turban-muetzen-3er-set-schleife': ('Turban Hats', 'set of 3 · 100% cotton', '0–6 months', 7.99),
 }
-
-
-def preis(chf):
-    return f'CHF {chf:.2f}'
 
 
 def shopbild(handle):
@@ -59,64 +57,87 @@ def shopbild(handle):
     im = Image.open(os.path.join(QUELLE, handle + '.jpg')).convert('RGB')
     w, h = im.size
     x1, y1 = int(w * 0.265), int(h * 0.09)
-    rand = im.crop((0, 0, max(2, int(w * 0.01)), y1)).resize((1, y1), Image.BOX)        # linke Kante = reiner Hintergrund
-    flick = rand.resize((x1, y1), Image.BILINEAR)
+    rand = im.crop((0, 0, max(2, int(w * 0.01)), y1)).resize((1, y1), Image.BOX)
     maske = Image.new('L', (x1, y1), 0)
     ImageDraw.Draw(maske).rectangle((0, 0, x1 - 12, y1 - 6), fill=255)
-    im.paste(flick, (0, 0), maske.filter(ImageFilter.GaussianBlur(5)))
+    im.paste(rand.resize((x1, y1), Image.BILINEAR), (0, 0), maske.filter(ImageFilter.GaussianBlur(5)))
     return im
 
 
-def mitte(d, y, txt, font, farbe, maxb=960):
-    g = font.size
-    while d.textlength(txt, font=font) > maxb and g > 24:
-        g -= 2; font = font.font_variant(size=g)
-    d.text((540, y), txt, font=font, fill=farbe, anchor='mm')
+def bildflaeche(handle):
+    """Quadratisches Bild in LB×S zeigen: ganz, oben/unten mit gestreckter, weicher Randfarbe verlängert."""
+    im = shopbild(handle).resize((LB, LB), Image.LANCZOS)
+    y0 = (S - LB) // 2
+    c = Image.new('RGB', (LB, S))
+    c.paste(im.crop((0, 0, LB, 6)).resize((LB, y0 + 120)).filter(ImageFilter.GaussianBlur(30)), (0, 0))
+    c.paste(im.crop((0, LB - 6, LB, LB)).resize((LB, S - y0 - LB + 120)).filter(ImageFilter.GaussianBlur(30)), (0, y0 + LB - 120))
+    maske = Image.new('L', (LB, LB), 255); d = ImageDraw.Draw(maske)
+    for i in range(90):
+        a = int(255 * i / 90); d.line((0, i, LB, i), fill=a); d.line((0, LB - 1 - i, LB, LB - 1 - i), fill=a)
+    c.paste(im, (0, y0), maske)
+    return c
 
 
-def pille(c, y, txt, g=34):
-    d = ImageDraw.Draw(c); fo = FONT(800, g)
-    b = d.textlength(txt, font=fo) + 56; h = g + 30
-    d.rounded_rectangle((540 - b / 2, y - h / 2, 540 + b / 2, y + h / 2), radius=h / 2, fill=ROSE)
-    d.text((540, y), txt, font=fo, fill=(255, 255, 255), anchor='mm')
+def umbruch(d, txt, font, breite):
+    zeilen, z = [], ''
+    for w in txt.split():
+        t = (z + ' ' + w).strip()
+        if d.textlength(t, font=font) <= breite or not z:
+            z = t
+        else:
+            zeilen.append(z); z = w
+    return zeilen + [z]
 
 
-def karte_bild(c, im, groesse, y):
-    im = im.resize((groesse, groesse), Image.LANCZOS)
-    x = (1080 - groesse) // 2
-    sch = Image.new('L', (groesse + 80, groesse + 80), 0)
-    ImageDraw.Draw(sch).rounded_rectangle((40, 40, groesse + 40, groesse + 40), radius=28, fill=70)
-    c.paste(Image.new('RGB', sch.size, (205, 192, 178)), (x - 40, y - 24), sch.filter(ImageFilter.GaussianBlur(22)))
-    maske = Image.new('L', im.size, 0); ImageDraw.Draw(maske).rounded_rectangle((0, 0, groesse, groesse), radius=28, fill=255)
-    c.paste(im, (x, y), maske)
+def lieferwagen(d, x, y, f=1.0, farbe=TINTE):
+    d.rounded_rectangle((x, y + 4 * f, x + 26 * f, y + 24 * f), radius=3, outline=farbe, width=2)
+    d.line([(x + 26 * f, y + 9 * f), (x + 34 * f, y + 9 * f), (x + 39 * f, y + 16 * f), (x + 39 * f, y + 24 * f), (x + 26 * f, y + 24 * f)], fill=farbe, width=2)
+    for cx in (9, 31):
+        d.ellipse((x + (cx - 4) * f, y + 21 * f, x + (cx + 4) * f, y + 29 * f), fill=SPALTE, outline=farbe, width=2)
 
 
-def ad(handle, hoehe):
-    name, zeile, hook, chf = PRODUKTE[handle]
-    c = Image.new('RGB', (1080, hoehe), CREME); d = ImageDraw.Draw(c)
-    story = hoehe == 1920
-    oben = 250 if story else 70
-    pille(c, oben, 'coming soon')
-    mitte(d, oben + 95, hook, FONT(800, 58 if story else 52), DUNKEL)
-    g = 900 if story else 740
-    y = oben + 160
-    karte_bild(c, shopbild(handle), g, y)
-    y += g + (70 if story else 52)
-    mitte(d, y, name, FONT(800, 50 if story else 44), DUNKEL)
-    y += 58 if story else 50
-    mitte(d, y, zeile, FONT(600, 34 if story else 30), GRAU)
-    y += 88 if story else 72
-    mitte(d, y, preis(chf), FONT(800, 76 if story else 62), DUNKEL)
-    y += 72 if story else 58
-    mitte(d, y, "shipped from Switzerland · follow so you don't miss it", FONT(600, 28 if story else 26), GRAU)
-    L = m.logo(200 if story else 170, (122, 108, 104))
-    c.paste(L, ((1080 - L.width) // 2, hoehe - L.height - (250 if story else 40)), L)
+def ad(handle):
+    name, teile, alter, chf = PRODUKTE[handle]
+    c = Image.new('RGB', (S, S), SPALTE)
+    c.paste(bildflaeche(handle), (0, 0))
+    d = ImageDraw.Draw(c)
+    d.line((LB, 0, LB, S), fill=LINIE, width=2)
+
+    # Preis-Plakette oben links
+    fo = FONT(800, 44); txt = f'CHF {chf:.2f}'
+    b = d.textlength(txt, font=fo)
+    d.rounded_rectangle((36, 40, 36 + b + 52, 40 + 78), radius=18, fill=PLAKETTE)
+    d.text((36 + 26 + b / 2, 40 + 39), txt, font=fo, fill=(255, 255, 255), anchor='mm')
+
+    # rechte Spalte
+    mx, br = LB + (S - LB) / 2, S - LB - 44
+    L = m.logo(500, TINTE).rotate(-90, expand=True)
+    L = L.crop(L.getbbox())
+    if L.height > 470:
+        L = L.resize((round(L.width * 470 / L.height), 470), Image.LANCZOS)
+    c.paste(L, (round(mx - L.width / 2), 80), L)
+    y = 80 + L.height + 70
+    d.text((mx, y), alter, font=FONT(700, 30), fill=TINTE, anchor='mm')
+    y += 62
+    g = 40; fn = FONT(800, g)
+    zeilen = umbruch(d, name, fn, br)
+    while (len(zeilen) > 2 or max(d.textlength(z, font=fn) for z in zeilen) > br) and g > 28:
+        g -= 2; fn = FONT(800, g); zeilen = umbruch(d, name, fn, br)
+    for z in zeilen:
+        d.text((mx, y), z, font=fn, fill=TINTE, anchor='mm'); y += g + 6
+    y += 6
+    d.line((LB + 26, y, S - 26, y), fill=LINIE, width=2)
+    y += 34
+    d.text((mx, y), teile, font=FONT(400, 23), fill=GRAU, anchor='mm')
+    y += 70
+    lieferwagen(d, LB + 26, y - 14)
+    fz = FONT(600, 19)
+    for i, z in enumerate(GRATIS):
+        d.text((LB + 78, y + i * 24), z, font=fz, fill=GRAU, anchor='lm')
     return c
 
 
 if __name__ == '__main__':
-    for ordner, hoehe in (('feed_4x5', 1350), ('story_9x16', 1920)):
-        os.makedirs(os.path.join(ADS, ordner), exist_ok=True)
-        for h in PRODUKTE:
-            ad(h, hoehe).save(os.path.join(ADS, ordner, h + '.jpg'), quality=92)
-    print(len(PRODUKTE), 'Produkte × 2 Formate')
+    for h in PRODUKTE:
+        ad(h).save(os.path.join(ADS, h + '.jpg'), quality=93)
+    print(len(PRODUKTE), 'Ads')
