@@ -62,3 +62,11 @@ Free shipping in Switzerland from CHF 50.
 
 #sunnozy #newbornbaby #babyclothes #babygift #newbornset
 ```
+
+**Neu am 20.12.2026: an Lager (laut Packliste), daher mit Preis.** Neu erzeugen: `python3 tools/make_coming_soon_ads.py erstausstattung-set-teddybaer erstausstattung-set-princess erstausstattung-set-hello-spitze`
+
+| Datei | Name | Teile | Alter | Preis |
+|---|---|---|---|---|
+| `erstausstattung-set-teddybaer.jpg` | Teddy Bear Set | 8 pieces · 100% cotton | 0–6 months | CHF 34.90 |
+| `erstausstattung-set-princess.jpg` | Princess Set | 8 pieces · 100% cotton | 0–6 months | CHF 34.90 |
+| `erstausstattung-set-hello-spitze.jpg` | Hello Lace Set | 6 pieces · 100% cotton | 0–6 months | CHF 30.40 |

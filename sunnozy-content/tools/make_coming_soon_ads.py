@@ -62,6 +62,10 @@ PRODUKTE = {
     'baby-knotenmuetzen-3er-set-baer': ('Bear Knot Hats', 'set of 3 · 100% cotton', '0–6 months', 7.99),
     'baby-muetzen-3er-set-schleifen': ('Bow Hats', 'set of 3 · 100% cotton', '0–6 months', 7.99),
     'turban-muetzen-3er-set-schleife': ('Turban Hats', 'set of 3 · 100% cotton', '0–6 months', 7.99),
+    # an Lager seit 20.12.2026 (Packliste)
+    'erstausstattung-set-teddybaer': ('Teddy Bear Set', '8 pieces · 100% cotton', '0–6 months', 34.90),
+    'erstausstattung-set-princess': ('Princess Set', '8 pieces · 100% cotton', '0–6 months', 34.90),
+    'erstausstattung-set-hello-spitze': ('Hello Lace Set', '6 pieces · 100% cotton', '0–6 months', 30.40),
 }
 
 
@@ -151,6 +155,8 @@ def ad(handle):
 
 
 if __name__ == '__main__':
-    for h in PRODUKTE:
+    import sys
+    auswahl = sys.argv[1:] or list(PRODUKTE)   # optional: nur bestimmte Handles
+    for h in auswahl:
         ad(h).save(os.path.join(ADS, h + '.jpg'), quality=93)
-    print(len(PRODUKTE), 'Ads')
+    print(len(auswahl), 'Ads')
