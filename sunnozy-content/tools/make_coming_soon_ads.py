@@ -97,8 +97,15 @@ def bildflaeche(handle):
 
 def umbruch(d, txt, font, breite):
     zeilen, z = [], ''
-    for w in txt.split():
-        t = (z + ' ' + w).strip()
+    woerter = []
+    for w in txt.split():   # lange Wörter mit Bindestrich dürfen nach dem Bindestrich umbrechen
+        if '-' in w and d.textlength(w, font=font) > breite:
+            teile = w.split('-')
+            woerter += [t + '-' for t in teile[:-1]] + [teile[-1]]
+        else:
+            woerter.append(w)
+    for w in woerter:
+        t = (z + w if z.endswith('-') else z + ' ' + w).strip()
         if d.textlength(t, font=font) <= breite or not z:
             z = t
         else:
@@ -134,7 +141,10 @@ def ad(handle):
         L = L.resize((round(L.width * 470 / L.height), 470), Image.LANCZOS)
     c.paste(L, (round(mx - L.width / 2), 80), L)
     y = 80 + L.height + 70
-    d.text((mx, y), alter, font=FONT(700, 30), fill=TINTE, anchor='mm')
+    ga = 30
+    while d.textlength(alter, font=FONT(700, ga)) > br and ga > 20:
+        ga -= 1
+    d.text((mx, y), alter, font=FONT(700, ga), fill=TINTE, anchor='mm')
     y += 62
     g = 40; fn = FONT(800, g)
     zeilen = umbruch(d, name, fn, br)
