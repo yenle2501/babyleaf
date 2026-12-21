@@ -1,6 +1,6 @@
 # Bewertungs-Posts für Instagram
 
-Stand 21.12.2026, auf Wunsch der Nutzerin. Stil nach ihrer Pinterest-Referenz «What They Said»: weichgezeichnetes Produktfoto, Titel in Serifen- und Schreibschrift, helle Karten in Schreibmaschinenschrift mit fünf Sternen und Büroklammer. Erzeugt mit `python3 tools/make_review_posts.py`.
+Stand 21.12.2026, auf Wunsch der Nutzerin. Stil nach ihrer Pinterest-Referenz «What They Said», Titel seit 21.12. «What our Lovely Clients Said»: weichgezeichnetes Produktfoto, Titel in Serifen- und Schreibschrift («Lovely Clients» in Schreibschrift), helle Karten in Schreibmaschinenschrift mit fünf Sternen und Büroklammer. Erzeugt mit `python3 tools/make_review_posts.py`.
 
 - **Bewertungen:** alle echt, 5 Sterne, von den Produktseiten auf sunnozy.ch (Judge.me). Deutsche und französische Texte sind ins Englische übersetzt; auf der Karte steht «translated from German/French».
 - **Zahl:** «5.0 / 5 · 19 reviews» wie auf der Startseite von sunnozy.ch (Stand 20.12.2026). Bei neuen Bewertungen `ANZAHL` im Skript anpassen.
@@ -20,7 +20,7 @@ Die Fotos 01–05 als Karussell posten (1080 × 1350), das Reel separat.
 
 ## Caption Karussell
 
-What our sunnozy parents say 🤍
+What our lovely clients say 🤍
 Real reviews from sunnozy.ch, 5.0 out of 5 stars. Thank you for every kind word, it means the world to our little shop.
 Which set would you gift? Tag the friend who's expecting 👶
 Shipped from Switzerland · link in bio

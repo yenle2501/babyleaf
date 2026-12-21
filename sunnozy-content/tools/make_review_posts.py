@@ -1,6 +1,6 @@
 """Instagram-Posts mit echten Kundenbewertungen (Wunsch der Nutzerin vom 21.12.2026).
 
-Stil nach ihrer Pinterest-Referenz «What They Said»: weichgezeichnetes Foto als Hintergrund, grosser Titel
+Stil nach ihrer Pinterest-Referenz «What They Said», Titel «What our Lovely Clients Said»: weichgezeichnetes Foto als Hintergrund, grosser Titel
 (Serifenschrift + Schreibschrift), helle Karten in Schreibmaschinenschrift mit fünf Sternen und Büroklammer.
 Kein «Mit KI erstellt» im Bild (Wunsch der Nutzerin); beim Posten den KI-Schalter in Instagram einschalten.
 
@@ -67,19 +67,22 @@ def hintergrund(name, w, h, blur=7, zoom=1.0):
 
 
 def titel(c, cx, y, g=150):
-    """«What / They Said»: Serifenschrift weiss, «They» in Schreibschrift, mit weichem Schatten."""
+    """«What our / Lovely Clients / Said»: Serifenschrift weiss, «Lovely Clients» in Schreibschrift, mit weichem Schatten
+    (seit 21.12.2026 statt «What They Said», Wunsch der Nutzerin)."""
     lay = Image.new('RGBA', c.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    fs, fk = F(SERIF, g), F(SCRIPT, g * 1.05)
-    d.text((cx + g * 0.25, y), 'What', font=fs, fill=WEISS, anchor='mt')
-    y2 = y + g * 0.78
-    bt, bs = d.textlength('They', font=fk), d.textlength('Said', font=fs)
-    x0 = cx - (bt + bs + g * 0.05) / 2
-    d.text((x0, y2 + g * 0.18), 'They', font=fk, fill=WEISS, anchor='lt')
-    d.text((x0 + bt + g * 0.05, y2), 'Said', font=fs, fill=WEISS, anchor='lt')
+    fs, fk = F(SERIF, g * 0.8), F(SCRIPT, g * 0.95)
+    while d.textlength('Lovely Clients', font=fk) > c.width - 120:
+        g *= 0.95; fs, fk = F(SERIF, g * 0.8), F(SCRIPT, g * 0.95)
+    d.text((cx, y), 'What our', font=fs, fill=WEISS, anchor='mt')
+    y2 = y + g * 0.62
+    bk = d.textlength('Lovely Clients', font=fk)
+    d.text((cx, y2), 'Lovely Clients', font=fk, fill=WEISS, anchor='mt')
+    y3 = y2 + g * 0.78
+    d.text((cx + bk / 2 - g * 0.1, y3), 'Said', font=fs, fill=WEISS, anchor='rt')
     maske = lay.split()[3].point(lambda a: int(a * 0.45)).filter(ImageFilter.GaussianBlur(10))
     c.paste(Image.new('RGB', c.size, (40, 30, 24)), (0, 4), maske)
     c.alpha_composite(lay)
-    return y2 + g * 1.05
+    return y3 + g * 0.85
 
 
 def umbruch(d, text, font, breite):
@@ -235,5 +238,5 @@ if __name__ == '__main__':
         if os.path.exists(p):
             os.remove(p)
         reel(p)
-        anhaengen(p, (os.path.join(Q, 'erstausstattung-set-teddybaer.jpg'), 'ohne_logo'), 'What they said', f'5.0 / 5 · {ANZAHL} reviews')
+        anhaengen(p, (os.path.join(Q, 'erstausstattung-set-teddybaer.jpg'), 'ohne_logo'), 'Our lovely clients', f'5.0 / 5 · {ANZAHL} reviews')
         print('reel')
