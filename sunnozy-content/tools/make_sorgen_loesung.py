@@ -22,33 +22,33 @@ SERIF, KURSIV, SANS = 'fraunces-400.ttf', 'instrumentserif.ttf', 'nunitosans-400
 FOTO = os.path.join(OUT, 'quelle', 'set_hase_lila.jpg')
 
 SORGEN = [
-    'Was brauchen wir\nwirklich?',
+    'Wie viel brauchen wir wirklich?\nJede sagt etwas anderes.',
     '50, 56 oder 62? Wir wissen\nja nicht, wie gross es wird.',
+    'Die Hälfte ist zu klein,\nbevor sie getragen wurde.',
     'Ist das weich genug für\ndie zarte Haut?',
-    'Anziehen soll schnell gehen,\nauch nachts um drei.',
-    'Und was schenken wir\nzur Geburt?',
+    'Alles vorwaschen? Und wie?',
 ]
 ANTWORTEN = [
     ('6 Teile, fertig abgestimmt', 'Strampler, Body, Fusshose, Mütze,\nKapuzentuch und Lätzchen in einem Set.'),
-    ('0–3 oder 3–6 Monate', 'Zwei Grössen zur Wahl. Im Zweifel\nlieber die grössere nehmen.'),
-    ('100 % Baumwolle', 'Weich und hautfreundlich. Vor dem\nersten Tragen einmal waschen.'),
-    ('Druckknöpfe', 'Für schnelles An- und Ausziehen,\nauch mitten in der Nacht.'),
-    ('Ideal als Geschenk', 'Zur Geburt oder zur Babyparty.\nVersand aus Baden in 1–2 Werktagen.'),
+    ('Grösse nach Alter', '0–3 oder 3–6 Monate statt Rätseln\nzwischen 50, 56 und 62.'),
+    ('Lieber eine Nummer grösser', 'Babys wachsen schneller als gedacht.\nIm Zweifel 3–6 Monate wählen.'),
+    ('100 % Baumwolle', 'Weich und hautfreundlich, mit Druckknöpfen\nfür schnelles An- und Ausziehen.'),
+    ('Einfache Pflege', 'Vor dem ersten Tragen waschen,\nbei 30 °C, nicht in den Trockner.'),
 ]
 
 
 def kopf(c, d, klein, gross, x_mitte, oval=False):
-    fk, fg = F(KURSIV, 88), F(SERIF, 124)
+    fk, fg = F(KURSIV, 50), F(SERIF, 70)
     while d.textlength(gross, font=fg) > (330 if oval else 420):
         fg = F(SERIF, fg.size - 2)
     wg = d.textlength(gross, font=fg)
     xg = x_mitte - wg / 2
-    d.text((xg + 30, 92), klein, font=fk, fill=TINTE)
-    d.text((xg, 170), gross, font=fg, fill=TINTE)
+    d.text((xg + 16, 110), klein, font=fk, fill=TINTE)
+    d.text((xg, 152), gross, font=fg, fill=TINTE)
     if oval:
-        b = d.textbbox((xg, 170), gross, font=fg)
-        d.ellipse((b[0] - 34, b[1] - 26, b[2] + 34, b[3] + 22), outline=TINTE, width=3)
-        d.line((b[2] - 30, b[1] - 34, min(b[2] + 60, W - 30), b[1] - 34), fill=TINTE, width=3)
+        b = d.textbbox((xg, 152), gross, font=fg)
+        d.ellipse((b[0] - 24, b[1] - 16, b[2] + 24, b[3] + 14), outline=TINTE, width=2)
+        d.line((b[2] - 20, b[1] - 22, b[2] + 40, b[1] - 22), fill=TINTE, width=2)
 
 
 def blase(c, x, y, text):
@@ -87,32 +87,32 @@ def folie1():
     d.line((W // 2, 110, W // 2, H - 110), fill=TINTE, width=2)
     kopf(c, d, 'eure', 'Sorgen', W * 0.25 + 10)
     kopf(c, d, 'unsere', 'Lösung', W * 0.75, oval=True)
-    y = 420
+    y = 330
     for s in SORGEN:
-        y += blase(c, 56, y, s) + 62
-    h = foto(c, 590, 420, 450)
+        y += blase(c, 56, y, s) + 66
+    h = foto(c, 590, 330, 450)
     f = F(SANS, 24)
     t = 'Erstausstattung-Set «little and cute»'
-    d.text((815 - d.textlength(t, font=f) / 2, 420 + h + 26), t, font=f, fill=GRAU)
+    d.text((815 - d.textlength(t, font=f) / 2, 330 + h + 26), t, font=f, fill=GRAU)
     t2 = '6 Teile · 100 % Baumwolle'
-    d.text((815 - d.textlength(t2, font=f) / 2, 420 + h + 60), t2, font=f, fill=GRAU)
+    d.text((815 - d.textlength(t2, font=f) / 2, 330 + h + 60), t2, font=f, fill=GRAU)
     return c
 
 
 def folie2():
     c = Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(c)
-    fk, fg = F(KURSIV, 84), F(SERIF, 104)
+    fk, fg = F(KURSIV, 50), F(SERIF, 70)
     t1, t2 = 'so hilft', 'unser Set'
-    d.text(((W - d.textlength(t1, font=fk)) / 2, 80), t1, font=fk, fill=TINTE)
-    d.text(((W - d.textlength(t2, font=fg)) / 2, 160), t2, font=fg, fill=TINTE)
-    y = 370
+    d.text(((W - d.textlength(t1, font=fk)) / 2, 96), t1, font=fk, fill=TINTE)
+    d.text(((W - d.textlength(t2, font=fg)) / 2, 142), t2, font=fg, fill=TINTE)
+    y = 330
     fn, ft, fz = F(KURSIV, 64), F(SERIF, 38), F(SANS, 28)
     for i, ((titel, text), sorge) in enumerate(zip(ANTWORTEN, SORGEN)):
         d.text((110, y - 8), str(i + 1), font=fn, fill=TINTE)
         d.text((190, y), titel, font=ft, fill=TINTE)
         d.multiline_text((190, y + 54), text, font=fz, fill=GRAU, spacing=8)
-        y += 160
+        y += 170
         if i < 4:
             d.line((190, y - 22, W - 110, y - 22), fill=(200, 192, 180), width=1)
     logo(c, H - 130)

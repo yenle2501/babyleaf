@@ -10,13 +10,14 @@ Erstellt mit `tools/make_sorgen_loesung.py`. Das Design folgt der Referenz «you
 
 **Woher die Inhalte kommen**
 - Die Sorgen stammen aus der Recherche `reports/Sorgen werdender Eltern Erstausstattung.md` (Elternforen, swissmom, familienleben.ch, ÖKO-TEST).
-- Die Antworten stützen sich nur auf die Shopify-Beschreibung des Sets: 6 Teile, 100 % Baumwolle, Druckknöpfe, Grössen 0–3 und 3–6 Monate, Versand in 1–2 Werktagen.
+- Die Sorgen sind die fünf am besten belegten: Menge, Grösse, zu schnell zu klein, empfindliche Haut, Vorwaschen.
+- Die Antworten stützen sich nur auf die Shopify-Beschreibung des Sets: 6 Teile, 100 % Baumwolle, Druckknöpfe, Grössen 0–3 und 3–6 Monate, Pflege bei 30 °C.
 - Der Grössentipp («im Zweifel die grössere») folgt dem Ratschlag von swissmom, familienleben.ch und PostFinance.
 - Das Foto ist das Produktfoto der Nutzerin (`quelle/`).
 
 ## Caption
 
-> Wie viel brauchen wir? Welche Grösse? Ist das weich genug? 🤍
+> Wie viel brauchen wir? 50, 56 oder 62? Alles vorwaschen? 🤍
 > Wer sein erstes Baby erwartet, hat tausend Fragen. Unser Erstausstattungs-Set «little and cute» nimmt dir ein paar davon ab: 6 abgestimmte Teile aus 100 % Baumwolle, mit Druckknöpfen für schnelles Anziehen, in 0–3 oder 3–6 Monaten.
 > Tipp: Im Zweifel lieber die grössere Grösse wählen. Babys wachsen schneller, als man denkt.
 > Schick das einer werdenden Mama, die gerade ihre Liste schreibt 💜
