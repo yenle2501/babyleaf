@@ -4,14 +4,14 @@ Der Stil folgt der Referenz der Nutzerin (Screenrecording): Baby-Video im Vollbi
 
 | Datei | Sprache | Länge |
 |---|---|---|
-| `reel_liste_erstausstattung_en_9x16.mp4` | Englisch (Standard laut CLAUDE.md) | 21 s |
-| `reel_liste_erstausstattung_de_9x16.mp4` | Deutsch (wie die Referenz) | 21 s |
+| `reel_liste_erstausstattung_en_9x16.mp4` | Englisch (Standard laut CLAUDE.md) | 18,5 s |
+| `reel_liste_erstausstattung_de_9x16.mp4` | Deutsch (wie die Referenz) | 18,5 s |
 
 **Ablauf:** «Wir haben die Liste …» → «Dein Neugeborenes braucht nicht viel ..» → die Liste Zeile für Zeile → Tipp «Meist Grösse 56, nur wenig in 50» → Endfolie (verschickt aus Baden, sunnozy.ch, ohne Preis). Musik: Standard-Track von Alex Morgan.
 
 **Liste nach swissmom (Stand 27.07.2025):** 6 Bodys, 6 Strampler, 3 Pyjamas, 2 Jäckchen, 2 Mützen, 2 Paar Socken, 2 Paar Strumpfhosen. Der Grössentipp stammt von swissmom und familienleben.ch (siehe `reports/Sorgen werdender Eltern Erstausstattung.md`).
 
-**Clips aus 6 Sets:** Teddybär, Little Princess (Wickelbody), Happy Baby, Born in 2027, Smile (salbeigrün), Little and Loved. In allen Clips ist das Baby wach und es liegt kein Kuscheltier daneben.
+**Clips nur aus 3 Sets (Wunsch der Nutzerin):** Princess, Lila Hase und Hello Spitze. Die Babys sind in den gewählten Ausschnitten wach, und es liegt kein Kuscheltier daneben. Princess-Clips mit Plüschtier und Nuggi und die Hello-Spitze-Szenen mit geschlossenen Augen sind weggelassen. Die Endfolie zeigt das Set «Princess».
 
 ## Caption (EN)
 

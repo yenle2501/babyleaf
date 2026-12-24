@@ -1,4 +1,4 @@
-"""Reel «Die Liste für deine Erstausstattung» mit Baby-Videos aus mehreren Sets (Wunsch der Nutzerin vom 24.12.2026).
+"""Reel «Die Liste für deine Erstausstattung» mit Baby-Videos der Sets Princess, Lila Hase und Hello Spitze (Wunsch der Nutzerin vom 24.12.2026).
 
 Stil nach ihrer Referenz (Screenrecording): Baby-Video im Vollbild, mittig weisse Schrift auf rosa Balken.
 1) «Wir haben die Liste …»  2) «Dein Neugeborenes braucht nicht viel ..»  3) Liste Zeile für Zeile, dann der Grössen-Tipp.
@@ -19,18 +19,19 @@ import endfolie
 ROOT = m.ROOT
 BV = os.path.join(m.POSTS, 'baby-videos')
 OUT = os.path.join(m.POSTS, 'reels', 'liste-erstausstattung')
-SET = os.path.join(m.POSTS, 'coming-soon', 'ads', 'shopbilder', 'erstausstattung-set-teddybaer.jpg')
+SET = os.path.join(m.POSTS, 'coming-soon', 'ads', 'shopbilder', 'erstausstattung-set-princess.jpg')
+HS = os.path.join(m.POSTS, 'coming-soon', 'produkte', 'hello-spitze', 'videos', 'original')
 W, H, FPS = 1080, 1920, 30
 BALKEN, WEISS = (190, 132, 142, 215), (255, 255, 255, 255)
 FONT = os.path.join(ROOT, 'fonts', 'nunitosans-600.ttf')
 
-CLIPS = [  # Datei, Start, Dauer – mehrere Sets, Babys wach, kein Kuscheltier
-    ('teddy_creme_a.mp4', 0.0, 3.2),                      # Teddybär
-    ('little_princess_wickelbody_a.mp4', 1.0, 3.2),       # Little Princess
-    ('runde5/08_happy_baby.mp4', 1.0, 3.3),               # Happy Baby
-    ('born_in_2027_rosa_a.mp4', 1.0, 3.3),                # Born in 2027
-    ('runde5/36_smile_salbeigruen.mp4', 1.0, 3.2),        # Smile
-    ('little_and_loved_a.mp4', 1.0, 2.6),                 # Little and Loved
+CLIPS = [  # Datei, Start, Dauer – nur Princess, Lila Hase, Hello Spitze; Babys wach, kein Kuscheltier
+    ('princess_rosa_a.mp4', 0.0, 3.2),                                   # Princess
+    ('dez_25a_set_S6326_lila-hase_weit-nah-weit.mp4', 0.5, 3.2),         # Lila Hase
+    (HS + '/clip_aufwachen.mp4', 3.4, 1.3),                              # Hello Spitze, Augen offen
+    (HS + '/clip_details.mp4', 7.0, 2.5),                                # Hello Spitze, Detail
+    ('princess_rosa_a.mp4', 6.0, 3.0),                                   # Princess
+    ('dez_25a_set_S6326_lila-hase_mimik-weit-nah-weit.mp4', 4.0, 3.0),   # Lila Hase
 ]
 TEXTE = {
     'en': dict(
