@@ -15,17 +15,33 @@ Der Stil folgt der Referenz der Nutzerin (Screenrecording): Baby-Video im Vollbi
 
 ## Caption (EN)
 
-> Your newborn doesn't need much 🤍 Here's the list we'd actually use: 6 bodysuits, 6 rompers, 3 sleepsuits, 2 cardigans, 2 hats, 2 pairs of socks, 2 pairs of tights. Tip: mostly size 56, only a few in 50.
-> Save it for later and send it to a mum-to-be 💌
-> Newborn sets, shipped from Baden · link in bio
+> Your newborn doesn't need much 🤍
+>
+> Our baby essentials list:
+> 6 bodysuits · 6 rompers · 3 sleepsuits · 2 cardigans · 2 hats · 2 pairs of socks · 2 pairs of tights
+>
+> Tip: mostly size 56, only a few in 50. Babies grow faster than you think!
+>
+> In the video: our newborn sets Princess, Lilac Bunny and Hello Lace 🎀💜
+>
+> Save this for later and send it to a mum-to-be 💌
+> Link in bio · shipped from Baden
 
-#babyessentials #newborn #pregnancy #babyshower #sunnozy
+#babyessentials #newbornbaby #mumtobe #babyshower #sunnozy
 
 ## Caption (DE)
 
-> Dein Neugeborenes braucht nicht viel 🤍 Unsere Liste: 6 Bodys, 6 Strampler, 3 Pyjamas, 2 Jäckchen, 2 Mützen, 2 Paar Socken, 2 Paar Strumpfhosen. Tipp: meist Grösse 56, nur wenig in 50.
+> Dein Neugeborenes braucht nicht viel 🤍
+>
+> Unsere Liste für die Erstausstattung:
+> 6 Bodys · 6 Strampler · 3 Pyjamas · 2 Jäckchen · 2 Mützen · 2 Paar Socken · 2 Paar Strumpfhosen
+>
+> Tipp: meist Grösse 56, nur wenig in 50. Babys wachsen schneller, als man denkt!
+>
+> Im Video: unsere Erstausstattungs-Sets Princess, Lila Hase und Hello Spitze 🎀💜
+>
 > Speichern und einer werdenden Mama schicken 💌
-> Erstausstattungs-Sets, verschickt aus Baden · Link in der Bio
+> Link in der Bio · verschickt aus Baden
 
 #erstausstattung #babyerstausstattung #schwanger #babyparty #sunnozy
 
