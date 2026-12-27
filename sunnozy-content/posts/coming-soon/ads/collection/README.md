@@ -1,13 +1,17 @@
-# Collection-Ad «Princess» (26.12.2026)
+# Collection-Ads «Princess», «Teddybär» und «Little Princess Krone» (26./27.12.2026)
 
-Das Ad ist nach der Referenz der Nutzerin gebaut, einer Instagram-Anzeige im Format «Collection»: oben ein Video, darunter die Produkte aus dem Katalog, ganz unten der Button «Jetzt kaufen». Neu erzeugen mit `python3 tools/make_ad_collection_princess.py`.
+Das Ad ist nach der Referenz der Nutzerin gebaut, einer Instagram-Anzeige im Format «Collection»: oben ein Video, darunter die Produkte aus dem Katalog, ganz unten der Button «Jetzt kaufen». Neu erzeugen mit `python3 tools/make_ad_collection.py [princess teddybaer krone]`.
 
 | Datei | Inhalt |
 |---|---|
 | `ad_princess_de_9x16.mp4` | 10,5 s: Detail Body und Söckchen, «Weich vom ersten Tag an …», 4 Vorteile als Kästchen, dann das lachende Baby und das Logo |
 | `ad_princess_en_9x16.mp4` | dasselbe auf Englisch |
+| `ad_teddybaer_de/en_9x16.mp4` | «Kuschelig wie ein Teddy …»: 100 % Baumwolle, 8 Teile, für Jungen und Mädchen, verschickt aus Baden. Am Schluss das lachende Baby. |
+| `ad_krone_de/en_9x16.mp4` | «Für deine kleine Prinzessin …»: 100 % Baumwolle, 8 Teile, Druckknöpfe, Versand in 1–2 Werktagen. Am Schluss das Set-Foto statt des Babys, weil das Baby in allen Krone-Clips schläft (Safe Sleep). |
 
-**Die Vorteile sind belegt:**
+**Prüfen bei Krone:** Im KI-Clip trägt das Baby einen Kurzarm-Body «Make a Wish». Laut Shopify ist im Set ein Langarm-Body. Vor dem Schalten mit der echten Ware vergleichen.
+
+**Die Vorteile sind belegt** (Beispiel Princess, bei den anderen Sets genauso):
 - 100 % Baumwolle, 8 Teile und Druckknöpfe stehen in der Shopify-Beschreibung von «Princess».
 - «verschickt aus Baden» steht in der Ankündigungsleiste des Shops.
 
