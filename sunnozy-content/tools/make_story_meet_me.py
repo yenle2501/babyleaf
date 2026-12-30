@@ -21,20 +21,19 @@ SERIF = os.path.join(ROOT, 'fonts', 'cormorantR.ttf')
 F = lambda g: ImageFont.truetype(SERIF, g)
 
 FOLIEN = [
-    dict(foto='alexander_portrait.jpg', titel=['MEET ME'], rechts=True, fokus=(0.5, 0.25),
+    dict(foto='alexander_portrait.jpg', titel=['MEET ME'], unter='THE MAN BEHIND SUNNOZY SCHWEIZ', rechts=True, fokus=(0.5, 0.25),
          text="Hallo, ich bin Alexander: Software Engineer, Ehemann und Papa. Als wir selbst Eltern wurden, haben "
               "wir gemerkt, wie viel Zeit die Suche nach schönen, weichen Babykleidern kostet. So ist sunnozy Schweiz "
               "entstanden: liebevolle Sets, verschickt aus Baden."),
     dict(foto='alexander_berge.jpg', titel=['UNSERE MISSION'], rechts=False, fokus=(0.5, 0.55),
          text="Die kleinen Momente sind die grossen. Wir möchten, dass sich dein Baby vom ersten Tag an wohlfühlt "
               "und du dir um eine Sache weniger Gedanken machen musst."),
-    dict(foto=('shop', 'erstausstattung-set-teddybaer.jpg'), titel=['UNSERE VISION'], rechts=True, fokus=(0.5, 0.5),
+    dict(foto='vision_strampler.png', titel=['UNSERE VISION'], rechts=True, fokus=(0.5, 0.5),
          text="Eltern in der ganzen Schweiz sollen entspannt in die erste Zeit mit ihrem Baby starten: mit Kleidern, "
               "die weich sind, schön aussehen und einfach passen."),
 ]
 SHOP = os.path.join(m.POSTS, 'coming-soon', 'ads', 'shopbilder')
 SLOGAN = 'Weich vom ersten Tag an.'
-SCHLUSS_FOTO = 'erstausstattung-set-princess.jpg'
 
 
 def foto_laden(spez):
@@ -85,7 +84,13 @@ def folie(cfg):
     y0 = 360
     foto = ImageOps.fit(foto_laden(cfg['foto']), (bw, bh), Image.LANCZOS, centering=cfg['fokus'])
     c.paste(foto, (x0, y0))
-    titel(d, cfg['titel'], y0 - 40)
+    if cfg.get('unter'):
+        fu = F(40); sp = 8
+        tw = sum(d.textlength(ch, font=fu) + sp for ch in cfg['unter']) - sp
+        gesperrt(d, ((W - tw) / 2, y0 - 95), cfg['unter'], fu, sp)
+        titel(d, cfg['titel'], y0 - 120)
+    else:
+        titel(d, cfg['titel'], y0 - 40)
     f = F(46); y = y0 + bh + 70
     for z in umbruch(d, cfg['text'], f, W - 160):
         d.text((W / 2, y), z, font=f, fill=TINTE, anchor='ma'); y += 64
@@ -93,23 +98,20 @@ def folie(cfg):
 
 
 def schluss():
-    """Foto oben, darunter grosses Logo, «SCHWEIZ» und Slogan."""
+    """Ohne Produktfoto (Wunsch der Nutzerin): Logo, «SCHWEIZ», Slogan, sunnozy.ch."""
     c = Image.new('RGB', (W, H), PAPIER)
     d = ImageDraw.Draw(c)
-    foto = ImageOps.fit(foto_laden(('shop', SCHLUSS_FOTO)), (W - 110, 1050), Image.LANCZOS)
-    c.paste(foto, (55, 110))
-    L = m.logo(560, TINTE)
-    y = 1240
+    L = m.logo(720, TINTE)
+    y = 700
     c.paste(L, ((W - L.width) // 2, y), L)
-    y += L.height + 40
-    ft = F(50); sperr = 20
+    y += L.height + 60
+    ft = F(64); sperr = 22
     tw = sum(d.textlength(ch, font=ft) + sperr for ch in 'SCHWEIZ') - sperr
     gesperrt(d, ((W - tw) / 2, y), 'SCHWEIZ', ft, sperr)
-    y += 110
+    y += 140
     d.line((W / 2 - 60, y, W / 2 + 60, y), fill=TINTE, width=2)
-    d.text((W / 2, y + 40), SLOGAN, font=ImageFont.truetype(os.path.join(ROOT, 'fonts', 'cormorantI.ttf'), 62)
-           if os.path.exists(os.path.join(ROOT, 'fonts', 'cormorantI.ttf')) else F(62), fill=TINTE, anchor='ma')
-    d.text((W / 2, y + 140), 'sunnozy.ch', font=F(44), fill=TINTE, anchor='ma')
+    d.text((W / 2, y + 50), SLOGAN, font=F(70), fill=TINTE, anchor='ma')
+    d.text((W / 2, y + 170), 'sunnozy.ch', font=F(46), fill=TINTE, anchor='ma')
     return c
 
 
