@@ -1,9 +1,8 @@
 """Instagram-Story «Meet me» mit Gründer Alexander (Wunsch der Nutzerin vom 30.12.2026).
 
 Design nach ihrer Pinterest-Referenz: helles Papier, Foto versetzt, Titel in gesperrten Serifen-Versalien über der
-Fotokante, darunter zentrierter Fliesstext (Cormorant). 1080 × 1920, englisch.
-Fotos: von der Nutzerin geschickt (quelle/). Aussagen nur aus marke.md (Gründer Alexander stellt die Sets persönlich
-zusammen) und dem Shop (meist 100 % Baumwolle, verschickt aus Baden).
+Fotokante, darunter zentrierter Fliesstext (Cormorant). 1080 × 1920, auf Deutsch (Wunsch der Nutzerin). Alexander ist nicht Gründer, sondern eines der Gesichter hinter sunnozy Schweiz.
+Fotos: von der Nutzerin geschickt (quelle/). Aussagen nur aus dem Shop (meist 100 % Baumwolle, verschickt aus Baden).
 
     python3 tools/make_story_meet_me.py   → posts/story-meet-me/story_<nr>_9x16.jpg + uebersicht.jpg
 """
@@ -22,12 +21,12 @@ SERIF = os.path.join(ROOT, 'fonts', 'cormorantR.ttf')
 F = lambda g: ImageFont.truetype(SERIF, g)
 
 FOLIEN = [
-    dict(foto='alexander_portrait.jpg', titel='MEET ME', rechts=True, fokus=(0.5, 0.25),
-         text="Hi, I'm Alexander, the founder of sunnozy. I put together every set myself: soft baby clothes and newborn "
-              "sets, mostly in 100% cotton, shipped from Baden."),
-    dict(foto='alexander_berge.jpg', titel='MY WHY', rechts=False, fokus=(0.5, 0.55), oben=True,
-         text="Because the little moments are the big ones. sunnozy is about the very first chapter: cosy outfits for "
-              "your little one, and one thing less for you to think about."),
+    dict(foto='alexander_portrait.jpg', titel=['DIE GESCHICHTE HINTER', 'SUNNOZY SCHWEIZ'], rechts=True, fokus=(0.5, 0.25),
+         text="Hallo, ich bin Alexander, eines der Gesichter hinter sunnozy Schweiz. Bei uns findest du weiche "
+              "Babykleider und Erstausstattungs-Sets, meist aus 100 % Baumwolle, verschickt aus Baden."),
+    dict(foto='alexander_berge.jpg', titel=['UNSERE MISSION'], rechts=False, fokus=(0.5, 0.55),
+         text="Die kleinen Momente sind die grossen. Wir möchten, dass sich dein Baby vom ersten Tag an wohlfühlt "
+              "und du dir um eine Sache weniger Gedanken machen musst."),
 ]
 
 
@@ -50,34 +49,54 @@ def gesperrt(d, xy, text, f, sperr):
     return x
 
 
+def titel(d, zeilen, y_unten, max_b=940):
+    g = 92
+    while True:
+        ft = F(g); sperr = max(6, g // 7)
+        breiten = [sum(d.textlength(ch, font=ft) + sperr for ch in z) - sperr for z in zeilen]
+        if max(breiten) <= max_b:
+            break
+        g -= 2
+    zh = int(g * 1.15)
+    y = y_unten - zh * len(zeilen)
+    for z, tw in zip(zeilen, breiten):
+        gesperrt(d, ((W - tw) / 2, y), z, ft, sperr); y += zh
+
+
 def folie(cfg):
     c = Image.new('RGB', (W, H), PAPIER)
     d = ImageDraw.Draw(c)
-    bw, bh = 720, 1000
+    bw, bh = 720, 920
     x0 = W - 55 - bw if cfg['rechts'] else 55
-    y0 = 230
+    y0 = 360
     foto = ImageOps.fit(ImageOps.exif_transpose(Image.open(os.path.join(Q, cfg['foto']))).convert('RGB'), (bw, bh), Image.LANCZOS, centering=cfg['fokus'])
     c.paste(foto, (x0, y0))
-    ft = F(92); sperr = 14
-    tw = sum(d.textlength(ch, font=ft) + sperr for ch in cfg['titel']) - sperr
-    if cfg.get('oben'):  # unruhiges Foto: Titel über dem Bild, rechtsbündig
-        gesperrt(d, (x0 + bw + 160 - tw, y0 - 135), cfg['titel'], ft, sperr)
-    else:
-        tx = x0 - 230 if cfg['rechts'] else x0 + bw + 230 - tw
-        gesperrt(d, (tx, y0 + 260), cfg['titel'], ft, sperr)
-    f = F(50); y = y0 + bh + 90
+    titel(d, cfg['titel'], y0 - 40)
+    f = F(50); y = y0 + bh + 80
     for z in umbruch(d, cfg['text'], f, W - 180):
         d.text((W / 2, y), z, font=f, fill=TINTE, anchor='ma'); y += 72
-    L = m.logo(230, TINTE)
-    c.paste(L, ((W - L.width) // 2, H - 210), L)
+    return c  # Logo kommt auf die Schlussfolie
+
+
+def schluss():
+    c = Image.new('RGB', (W, H), PAPIER)
+    d = ImageDraw.Draw(c)
+    L = m.logo(720, TINTE)
+    y = 760
+    c.paste(L, ((W - L.width) // 2, y), L)
+    ft = F(64); sperr = 22
+    tw = sum(d.textlength(ch, font=ft) + sperr for ch in 'SCHWEIZ') - sperr
+    gesperrt(d, ((W - tw) / 2, y + L.height + 60), 'SCHWEIZ', ft, sperr)
+    d.line((W / 2 - 60, y + L.height + 190, W / 2 + 60, y + L.height + 190), fill=TINTE, width=2)
+    d.text((W / 2, y + L.height + 230), 'sunnozy.ch', font=F(48), fill=TINTE, anchor='ma')
     return c
 
 
 if __name__ == '__main__':
-    bilder = [folie(f) for f in FOLIEN]
+    bilder = [folie(f) for f in FOLIEN] + [schluss()]
     for i, b in enumerate(bilder, 1):
         b.save(os.path.join(OUT, f'story_{i:02d}_9x16.jpg'), quality=94)
-    u = Image.new('RGB', (W + 30, H // 2 + 20), 'white')
+    u = Image.new('RGB', (len(bilder) * (W // 2 + 10) + 10, H // 2 + 20), 'white')
     for i, b in enumerate(bilder):
         u.paste(b.resize((W // 2, H // 2)), (10 + i * (W // 2 + 10), 10))
     u.save(os.path.join(OUT, 'uebersicht.jpg'), quality=90)

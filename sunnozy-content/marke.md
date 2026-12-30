@@ -6,7 +6,7 @@
 - **Was:** Erstausstattungs-Sets, Body-Sets (5er), Hosen-Sets, Sommer-Sets, Mulltücher, Decken, Geburtsgeschenke
 - **Material:** 100 % Baumwolle (Musselin, Ripp)
 - **Preis:** zugänglich (Sets ca. CHF 13–21), also „schön & bezahlbar“, nicht Luxus
-- **USPs:** Versand aus der Schweiz · gratis ab CHF 50 · 14 Tage Rückgabe · von Gründer Alexander persönlich zusammengestellt · wächst mit · 5.0 ★ Bewertungen
+- **USPs:** Versand aus der Schweiz · gratis ab CHF 50 · 14 Tage Rückgabe · Alexander als Gesicht hinter sunnozy Schweiz (nicht «Gründer» nennen, Korrektur der Nutzerin vom 30.12.2026) · wächst mit · 5.0 ★ Bewertungen
 
 ## Persönlichkeit
 Warm · ruhig · ehrlich · nahbar · schweizerisch-unkompliziert. Wie eine gute Freundin, die schon Kinder hat.
