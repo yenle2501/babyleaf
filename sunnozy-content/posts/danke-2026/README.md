@@ -6,7 +6,7 @@ Bewusst weggelassen: das Gewinnspiel aus der Referenz (es gibt keins) und Zahlen
 
 ## Caption
 
-Danke für dieses erste Jahr mit euch 🤍
+Danke für dieses Jahr mit euch 🤍
 Jede Bestellung, jede Nachricht und jede Bewertung hat uns 2026 begleitet. Wir freuen uns riesig auf 2027!
 Kennst du jemanden, der bald ein Baby erwartet? Schick ihr diesen Post 🎁
 
