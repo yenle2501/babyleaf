@@ -4,7 +4,7 @@ Das Design folgt der Pinterest-Referenz der Nutzerin: helles Papier, das Foto ve
 
 | Datei | Inhalt |
 |---|---|
-| `story_01_9x16.jpg` | «DIE GESCHICHTE HINTER SUNNOZY SCHWEIZ»: Porträt, «Hallo, ich bin Alexander, eines der Gesichter hinter sunnozy Schweiz …» |
+| `story_01_9x16.jpg` | «DIE GESCHICHTE HINTER SUNNOZY SCHWEIZ»: Porträt, «Hallo, ich bin Alexander: Software Engineer, Ehemann und Papa …» und wie sunnozy entstanden ist |
 | `story_02_9x16.jpg` | «UNSERE MISSION»: Foto am Eigergletscher, «Die kleinen Momente sind die grossen …» |
 | `story_03_9x16.jpg` | Schlussfolie: sunnozy-Logo, «SCHWEIZ», sunnozy.ch |
 

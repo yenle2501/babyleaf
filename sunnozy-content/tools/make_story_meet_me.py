@@ -22,8 +22,9 @@ F = lambda g: ImageFont.truetype(SERIF, g)
 
 FOLIEN = [
     dict(foto='alexander_portrait.jpg', titel=['DIE GESCHICHTE HINTER', 'SUNNOZY SCHWEIZ'], rechts=True, fokus=(0.5, 0.25),
-         text="Hallo, ich bin Alexander, eines der Gesichter hinter sunnozy Schweiz. Bei uns findest du weiche "
-              "Babykleider und Erstausstattungs-Sets, meist aus 100 % Baumwolle, verschickt aus Baden."),
+         text="Hallo, ich bin Alexander: Software Engineer, Ehemann und Papa. Als wir selbst Eltern wurden, haben "
+              "wir gemerkt, wie viel Zeit die Suche nach schönen, weichen Babykleidern kostet. So ist sunnozy Schweiz "
+              "entstanden: liebevolle Sets, verschickt aus Baden."),
     dict(foto='alexander_berge.jpg', titel=['UNSERE MISSION'], rechts=False, fokus=(0.5, 0.55),
          text="Die kleinen Momente sind die grossen. Wir möchten, dass sich dein Baby vom ersten Tag an wohlfühlt "
               "und du dir um eine Sache weniger Gedanken machen musst."),
@@ -72,9 +73,9 @@ def folie(cfg):
     foto = ImageOps.fit(ImageOps.exif_transpose(Image.open(os.path.join(Q, cfg['foto']))).convert('RGB'), (bw, bh), Image.LANCZOS, centering=cfg['fokus'])
     c.paste(foto, (x0, y0))
     titel(d, cfg['titel'], y0 - 40)
-    f = F(50); y = y0 + bh + 80
-    for z in umbruch(d, cfg['text'], f, W - 180):
-        d.text((W / 2, y), z, font=f, fill=TINTE, anchor='ma'); y += 72
+    f = F(46); y = y0 + bh + 70
+    for z in umbruch(d, cfg['text'], f, W - 160):
+        d.text((W / 2, y), z, font=f, fill=TINTE, anchor='ma'); y += 64
     return c  # Logo kommt auf die Schlussfolie
 
 
