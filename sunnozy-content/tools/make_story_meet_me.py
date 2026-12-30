@@ -21,7 +21,7 @@ SERIF = os.path.join(ROOT, 'fonts', 'cormorantR.ttf')
 F = lambda g: ImageFont.truetype(SERIF, g)
 
 FOLIEN = [
-    dict(foto='alexander_portrait.jpg', titel=['DIE GESCHICHTE HINTER', 'SUNNOZY SCHWEIZ'], rechts=True, fokus=(0.5, 0.25),
+    dict(foto='alexander_portrait.jpg', titel=['MEET ME'], rechts=True, fokus=(0.5, 0.25),
          text="Hallo, ich bin Alexander: Software Engineer, Ehemann und Papa. Als wir selbst Eltern wurden, haben "
               "wir gemerkt, wie viel Zeit die Suche nach schönen, weichen Babykleidern kostet. So ist sunnozy Schweiz "
               "entstanden: liebevolle Sets, verschickt aus Baden."),
